@@ -371,7 +371,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
       const apiBase = (
 
-        import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+        import.meta.env.VITE_API_BASE_URL || 'https://heartscript-backend-lwyn.onrender.com'
 
       ).replace(/\/$/, '');
 
