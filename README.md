@@ -1,7 +1,6 @@
-# 🎁 WishVault - Private & Magical Birthday Experience Platform
+# ❤️ HeartScript – Private Birthday Memories Platform
 
-> Create bespoke birthday surprises with curated themes, heartfelt photo albums, and video reels — locked with secret PIN passcodes and auto-destruct timers for guaranteed privacy.
-
+Create beautiful, personalized birthday experiences with curated themes, heartfelt photo memories, and private video reveals protected by a secret PIN.
 ---
 
 ## 🌟 What We Built For You
