@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0d0716;
+    background-image: 
+      radial-gradient(circle at 15% 10%, rgba(244, 114, 182, 0.12) 0%, transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(192, 132, 252, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(216, 180, 254, 0.08) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Dreamy Lavender & Pink Glass Panels */
+.glass-dreamy {
+  background: rgba(24, 14, 38, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(216, 180, 254, 0.16);
+  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-dreamy-light {
+  background: rgba(244, 114, 182, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 114, 182, 0.18);
+}
+
+.glow-dreamy {
+  box-shadow: 0 0 45px -8px rgba(244, 114, 182, 0.28), 0 0 25px -4px rgba(192, 132, 252, 0.22);
+}
+
+.glow-lavender {
+  box-shadow: 0 0 40px -6px rgba(192, 132, 252, 0.35);
+}
+
+/* Smooth Photo Reveal Animations */
+.photo-card-hover {
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.photo-card-hover:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 35px -10px rgba(244, 114, 182, 0.3);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0716;
+}
+::-webkit-scrollbar-thumb {
+  background: #3b225c;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f472b6;
+}
+/* Cinematic animated backgrounds */
+.cinematic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cinematic-particle {
+  position: absolute;
+  top: -10%;
+  opacity: 0;
+  animation: cinematic-float linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cinematic-float {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(35px, 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.cinematic-petals .cinematic-particle {
+  filter: drop-shadow(0 0 8px rgba(255, 170, 200, 0.6));
+}
+
+.cinematic-stars .cinematic-particle,
+.cinematic-magic .cinematic-particle {
+  filter: drop-shadow(0 0 10px rgba(150, 190, 255, 0.9));
+}
+
+.cinematic-hearts .cinematic-particle {
+  filter: drop-shadow(0 0 8px rgba(255, 80, 140, 0.7));
+}
+
+.cinematic-gold .cinematic-particle {
+  color: #ffd36a;
+  filter: drop-shadow(0 0 10px #d6a943);
+}
+
+.cinematic-confetti .cinematic-particle {
+  filter: drop-shadow(0 0 8px rgba(255, 220, 120, 0.7));
+}
+
+.cinematic-memories .cinematic-particle {
+  filter: drop-shadow(0 0 8px rgba(255, 230, 190, 0.5));
+}
+
+.cinematic-neon .cinematic-particle {
+  color: #55f7ff;
+  filter: drop-shadow(0 0 12px #00eaff);
+}
+
+.cinematic-energy .cinematic-particle {
+  filter: drop-shadow(0 0 12px rgba(255, 60, 60, 0.8));
+}
+
+.cinematic-stranger .cinematic-particle {
+  color: #ff4545;
+  filter: drop-shadow(0 0 12px #ff1515);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-particle {
+    animation: none;
+    opacity: 0.25;
+  }
+}

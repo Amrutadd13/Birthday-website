@@ -1,0 +1,5 @@
+#!/bin/sh
+# WishVault Maven Wrapper for Unix/Linux/macOS
+PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
+MAVEN_HOME="$PROJECT_DIR/.mvn/apache-maven-3.9.6"
+exec "$MAVEN_HOME/bin/mvn" "$@"
