@@ -21,8 +21,9 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/wishes")
 @CrossOrigin(origins = {
-        "http://localhost:3000",
-        "http://localhost:5173"
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "https://heartscript-psi.vercel.app"
 })
 public class WishController {
 
