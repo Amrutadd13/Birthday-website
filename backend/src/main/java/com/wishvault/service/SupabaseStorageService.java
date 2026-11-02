@@ -56,18 +56,28 @@ public class SupabaseStorageService {
         throw e;
     }
 }
-    public Resource download(String path) {
-        byte[] data = client.get()
-                .uri(objectUri(path))
-                .retrieve()
-                .body(byte[].class);
+ 
+public Resource download(String path) {
+    byte[] data = client.get()
+            .uri(objectUri(path))
+            .retrieve()
+            .body(byte[].class);
 
-        if (data == null) {
-            throw new IllegalStateException("Media not found.");
-        }
-
-        return new ByteArrayResource(data);
+    if (data == null) {
+        throw new IllegalStateException("Media not found.");
     }
+
+    // Preserve the original filename so Spring can detect the media type.
+    String filename = path.substring(path.lastIndexOf("/") + 1);
+
+    return new ByteArrayResource(data) {
+        @Override
+        public String getFilename() {
+            return filename;
+        }
+    };
+}
+
 
     public void delete(String path) {
         client.method(HttpMethod.DELETE)
