@@ -1,8 +1,10 @@
+
 package com.wishvault.service;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -12,6 +14,8 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 @Service
 public class SupabaseStorageService {
@@ -35,7 +39,6 @@ public class SupabaseStorageService {
     }
 
     public void upload(String path, byte[] data, String contentType) {
-
         client.post()
                 .uri(objectUri(path))
                 .contentType(MediaType.parseMediaType(contentType))
@@ -46,7 +49,6 @@ public class SupabaseStorageService {
     }
 
     public Resource download(String path) {
-
         byte[] data = client.get()
                 .uri(objectUri(path))
                 .retrieve()
@@ -59,19 +61,19 @@ public class SupabaseStorageService {
         return new ByteArrayResource(data);
     }
 
- public void delete(String path) {
-    client.method(org.springframework.http.HttpMethod.DELETE)
-            .uri(baseUrl + "/object/" + encode(bucket))
-            .contentType(MediaType.APPLICATION_JSON)
-            .body(Map.of("prefixes", List.of(path)))
-            .retrieve()
-            .toBodilessEntity();
-}
+    public void delete(String path) {
+        client.method(HttpMethod.DELETE)
+                .uri(baseUrl + "/object/" + encode(bucket))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("prefixes", List.of(path)))
+                .retrieve()
+                .toBodilessEntity();
+    }
 
     private URI objectUri(String path) {
-        String encodedPath = java.util.Arrays.stream(path.split("/"))
+        String encodedPath = Arrays.stream(path.split("/"))
                 .map(this::encode)
-                .collect(java.util.stream.Collectors.joining("/"));
+                .collect(Collectors.joining("/"));
 
         return URI.create(
                 baseUrl + "/object/" + encode(bucket) + "/" + encodedPath
