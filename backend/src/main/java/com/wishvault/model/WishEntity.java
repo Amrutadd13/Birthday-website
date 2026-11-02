@@ -43,14 +43,11 @@ public class WishEntity {
     @Column(nullable = false)
     private LocalDateTime expiresAt;
 
-    @Lob
-    @Column(length = 10000)
-    private String mediaMetadataJson;
+   @Column(columnDefinition = "TEXT")
+private String mediaMetadataJson;
 
-    // Stores individual photo captions as JSON.
-    @Lob
-    @Column
-    private String photoCaptionsJson;
+@Column(columnDefinition = "TEXT")
+private String photoCaptionsJson;
 
     public WishEntity() {
     }
