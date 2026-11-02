@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriUtils;
+import org.springframework.web.client.RestClientResponseException;
 
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -38,7 +39,8 @@ public class SupabaseStorageService {
                 .build();
     }
 
-    public void upload(String path, byte[] data, String contentType) {
+  public void upload(String path, byte[] data, String contentType) {
+    try {
         client.post()
                 .uri(objectUri(path))
                 .contentType(MediaType.parseMediaType(contentType))
@@ -46,8 +48,14 @@ public class SupabaseStorageService {
                 .body(data)
                 .retrieve()
                 .toBodilessEntity();
-    }
 
+    } catch (RestClientResponseException e) {
+        System.err.println("SUPABASE UPLOAD FAILED");
+        System.err.println("HTTP STATUS: " + e.getStatusCode());
+        System.err.println("RESPONSE BODY: " + e.getResponseBodyAsString());
+        throw e;
+    }
+}
     public Resource download(String path) {
         byte[] data = client.get()
                 .uri(objectUri(path))
