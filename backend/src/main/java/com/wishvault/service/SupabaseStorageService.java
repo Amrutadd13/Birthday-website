@@ -59,7 +59,7 @@ public class SupabaseStorageService {
         return new ByteArrayResource(data);
     }
 
-  public void delete(String path) {
+ public void delete(String path) {
     client.method(org.springframework.http.HttpMethod.DELETE)
             .uri(baseUrl + "/object/" + encode(bucket))
             .contentType(MediaType.APPLICATION_JSON)
