@@ -59,14 +59,14 @@ public class SupabaseStorageService {
         return new ByteArrayResource(data);
     }
 
-    public void delete(String path) {
-
-        client.delete()
-                .uri(baseUrl + "/object/" + encode(bucket))
-                .body(Map.of("prefixes", List.of(path)))
-                .retrieve()
-                .toBodilessEntity();
-    }
+  public void delete(String path) {
+    client.method(org.springframework.http.HttpMethod.DELETE)
+            .uri(baseUrl + "/object/" + encode(bucket))
+            .contentType(MediaType.APPLICATION_JSON)
+            .body(Map.of("prefixes", List.of(path)))
+            .retrieve()
+            .toBodilessEntity();
+}
 
     private URI objectUri(String path) {
         String encodedPath = java.util.Arrays.stream(path.split("/"))
