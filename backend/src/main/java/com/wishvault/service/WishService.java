@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wishvault.model.WishEntity;
 import com.wishvault.repository.WishRepository;
 import com.wishvault.util.EncryptionUtil;
+import com.wishvault.service.SupabaseStorageService;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -32,12 +33,13 @@ public class WishService {
     @Value("${wishvault.security.secret-key}")
     private String masterSecretKey;
 
-    public WishService(
-            WishRepository wishRepository,
-            SupabaseStorageService storageService) {
-        this.wishRepository = wishRepository;
-        this.storageService = storageService;
-    }
+    private final SupabaseStorageService storageService;
+public WishService(
+        WishRepository wishRepository,
+        SupabaseStorageService storageService) {
+    this.wishRepository = wishRepository;
+    this.storageService = storageService;
+}
 
     // Backward-compatible method for the existing controller.
     public WishEntity createWish(

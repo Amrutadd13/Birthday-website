@@ -1,4 +1,4 @@
-# 🛡️ WishVault - Java Spring Boot Backend
+# 🛡️ HeartScript- Java Spring Boot Backend
 
 The secure, zero-knowledge backend for WishVault. Engineered to safely receive, encrypt, and ephemerally serve birthday surprise media without any risk of misuse.
 
