@@ -223,9 +223,19 @@ public class WishService {
                     throw new IllegalArgumentException("Unsupported media file.");
                 }
                 String filename = UUID.randomUUID() + extension;
-                storageService.upload(token + "/" + filename,
-                        file.getBytes(), getContentType(file, extension));
-                storedFilenames.add(filename);
+               try {
+    storageService.upload(
+            token + "/" + filename,
+            file.getBytes(),
+            getContentType(file, extension)
+    );
+
+    storedFilenames.add(filename);
+
+} catch (Exception e) {
+    e.printStackTrace();
+    throw e;
+}
             }
 
             if (audioFile != null && !audioFile.isEmpty()) {
