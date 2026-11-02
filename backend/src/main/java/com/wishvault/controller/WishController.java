@@ -111,6 +111,18 @@ public class WishController {
             return ResponseEntity.badRequest()
                     .body(Map.of("error", e.getMessage()));
         }
+        catch (Exception e) {
+    System.err.println("HEARTSCRIPT CREATE FAILED:");
+    e.printStackTrace();
+
+    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+            .body(Map.of(
+                    "error", "Story creation failed.",
+                    "details", e.getMessage() == null
+                            ? e.getClass().getSimpleName()
+                            : e.getMessage()
+            ));
+}
     }
 
     private boolean isVideo(MultipartFile file) {
