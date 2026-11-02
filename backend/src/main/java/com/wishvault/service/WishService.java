@@ -9,16 +9,11 @@ import com.wishvault.util.EncryptionUtil;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.UrlResource;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -28,6 +23,7 @@ import java.util.stream.Collectors;
 public class WishService {
 
     private final WishRepository wishRepository;
+    private final SupabaseStorageService storageService;
     private final BCryptPasswordEncoder passwordEncoder =
             new BCryptPasswordEncoder();
     private final SecureRandom secureRandom = new SecureRandom();
@@ -36,11 +32,11 @@ public class WishService {
     @Value("${wishvault.security.secret-key}")
     private String masterSecretKey;
 
-    @Value("${wishvault.storage.upload-dir}")
-    private String uploadDir;
-
-    public WishService(WishRepository wishRepository) {
+    public WishService(
+            WishRepository wishRepository,
+            SupabaseStorageService storageService) {
         this.wishRepository = wishRepository;
+        this.storageService = storageService;
     }
 
     // Backward-compatible method for the existing controller.
@@ -217,74 +213,42 @@ public class WishService {
                 objectMapper.writeValueAsString(captions)
         );
 
-        // Store uploaded media.
-        if (!uploadedFiles.isEmpty() || (audioFile != null && !audioFile.isEmpty())) {
-
-            Path wishStorageDir = Paths.get(uploadDir, token);
-            Files.createDirectories(wishStorageDir);
-
-            List<String> storedFilenames = new ArrayList<>();
-
-            try {
-                for (MultipartFile file : uploadedFiles) {
-
-                    String extension = getSafeExtension(
-                            file.getOriginalFilename()
-                    );
-
-                    if (!List.of(
-                            ".jpg", ".jpeg", ".png",
-                            ".webp", ".mp4", ".mov"
-                    ).contains(extension)) {
-                        throw new IllegalArgumentException(
-                                "Unsupported media file."
-                        );
-                    }
-
-                    String randomFilename =
-                            UUID.randomUUID() + extension;
-
-                    Path destination = wishStorageDir
-                            .resolve(randomFilename)
-                            .normalize();
-
-                    if (!destination.startsWith(
-                            wishStorageDir.normalize())) {
-                        throw new IOException("Invalid upload path.");
-                    }
-
-                    file.transferTo(destination);
-                    storedFilenames.add(randomFilename);
+        // Upload media to the private Supabase bucket. Only filenames are
+        // stored in PostgreSQL; objects are addressed as token/filename.
+        List<String> storedFilenames = new ArrayList<>();
+        try {
+            for (MultipartFile file : uploadedFiles) {
+                String extension = getSafeExtension(file.getOriginalFilename());
+                if (!List.of(".jpg", ".jpeg", ".png", ".webp", ".mp4", ".mov").contains(extension)) {
+                    throw new IllegalArgumentException("Unsupported media file.");
                 }
-
-                if (audioFile != null && !audioFile.isEmpty()) {
-                    String audioExtension =
-                            getSafeExtension(audioFile.getOriginalFilename());
-                    String audioFilename = UUID.randomUUID() + audioExtension;
-                    Path audioDestination = wishStorageDir
-                            .resolve(audioFilename)
-                            .normalize();
-
-                    if (!audioDestination.startsWith(
-                            wishStorageDir.normalize())) {
-                        throw new IOException("Invalid audio upload path.");
-                    }
-
-                    audioFile.transferTo(audioDestination);
-                    storedFilenames.add(audioFilename);
-                }
-
-                wish.setMediaMetadataJson(
-                        String.join(",", storedFilenames)
-                );
-
-            } catch (IOException | RuntimeException e) {
-                deleteDirectory(wishStorageDir);
-                throw e;
+                String filename = UUID.randomUUID() + extension;
+                storageService.upload(token + "/" + filename,
+                        file.getBytes(), getContentType(file, extension));
+                storedFilenames.add(filename);
             }
-        }
 
-        return wishRepository.save(wish);
+            if (audioFile != null && !audioFile.isEmpty()) {
+                String extension = getSafeExtension(audioFile.getOriginalFilename());
+                String filename = UUID.randomUUID() + extension;
+                storageService.upload(token + "/" + filename,
+                        audioFile.getBytes(), getContentType(audioFile, extension));
+                storedFilenames.add(filename);
+            }
+
+            wish.setMediaMetadataJson(String.join(",", storedFilenames));
+            WishEntity savedWish = wishRepository.save(wish);
+            return savedWish;
+        } catch (IOException | RuntimeException e) {
+            for (String filename : storedFilenames) {
+                try {
+                    storageService.delete(token + "/" + filename);
+                } catch (RuntimeException cleanupError) {
+                    System.err.println("Could not clean up uploaded object: " + filename);
+                }
+            }
+            throw e;
+        }
     }
 
     // Safely reads the incoming caption JSON.
@@ -492,31 +456,38 @@ public class WishService {
         );
     }
 
-    private Resource loadResource(
-            String token,
-            String filename
-    ) throws IOException {
-
-        Path baseDirectory = Paths.get(uploadDir, token)
-                .toAbsolutePath()
-                .normalize();
-
-        Path filePath = baseDirectory.resolve(filename)
-                .normalize();
-
-        if (!filePath.startsWith(baseDirectory)
-                || !Files.exists(filePath)
-                || !Files.isRegularFile(filePath)) {
-            throw new IOException("Media file not found.");
+    private Resource loadResource(String token, String filename)
+            throws IOException {
+        if (!isSafeFilename(filename)) {
+            throw new IOException("Invalid media filename.");
         }
-
-        Resource resource = new UrlResource(filePath.toUri());
-
-        if (!resource.exists() || !resource.isReadable()) {
-            throw new IOException("Media file cannot be read.");
+        try {
+            return storageService.download(token + "/" + filename);
+        } catch (RuntimeException e) {
+            throw new IOException("Media file could not be retrieved from private storage.", e);
         }
+    }
 
-        return resource;
+    private String getContentType(MultipartFile file, String extension) {
+        String supplied = file.getContentType();
+        if (supplied != null && !supplied.isBlank()
+                && !"application/octet-stream".equalsIgnoreCase(supplied)) {
+            return supplied;
+        }
+        return switch (extension) {
+            case ".jpg", ".jpeg" -> "image/jpeg";
+            case ".png" -> "image/png";
+            case ".webp" -> "image/webp";
+            case ".mp4" -> "video/mp4";
+            case ".mov" -> "video/quicktime";
+            case ".mp3" -> "audio/mpeg";
+            case ".wav" -> "audio/wav";
+            case ".m4a" -> "audio/mp4";
+            case ".ogg" -> "audio/ogg";
+            case ".webm" -> "audio/webm";
+            case ".aac" -> "audio/aac";
+            default -> "application/octet-stream";
+        };
     }
 
     private List<String> getStoredFilenames(WishEntity wish) {
@@ -604,30 +575,16 @@ public class WishService {
     }
 
     public void purgeWish(WishEntity wish) {
-
-        Path wishStorageDir = Paths.get(
-                uploadDir,
-                wish.getToken()
-        );
-
-        deleteDirectory(wishStorageDir);
-        wishRepository.delete(wish);
-    }
-
-    private void deleteDirectory(Path directory) {
-
-        try {
-            if (Files.exists(directory)) {
-                try (var paths = Files.walk(directory)) {
-                    paths.sorted(Comparator.reverseOrder())
-                            .map(Path::toFile)
-                            .forEach(File::delete);
+        for (String filename : getStoredFilenames(wish)) {
+            if (isSafeFilename(filename)) {
+                try {
+                    storageService.delete(wish.getToken() + "/" + filename);
+                } catch (RuntimeException e) {
+                    // Keep expiry cleanup moving even if one object is unavailable.
+                    System.err.println("Could not delete expired media object: " + filename);
                 }
             }
-        } catch (Exception e) {
-            System.err.println(
-                    "Error deleting WishVault media directory."
-            );
         }
+        wishRepository.delete(wish);
     }
 }
