@@ -1,43 +1,43 @@
-
 package com.wishvault.service;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
-import org.springframework.http.*;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriUtils;
 
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class SupabaseStorageService {
 
-    private final RestClient restClient;
+    private final RestClient client;
     private final String bucket;
-    private final String apiKey;
+    private final String baseUrl;
 
     public SupabaseStorageService(
             @Value("${supabase.url}") String supabaseUrl,
             @Value("${supabase.key}") String apiKey,
             @Value("${supabase.bucket}") String bucket) {
 
-        this.restClient = RestClient.builder()
-                .baseUrl(supabaseUrl + "/storage/v1")
+        this.baseUrl = supabaseUrl + "/storage/v1";
+        this.bucket = bucket;
+
+        this.client = RestClient.builder()
                 .defaultHeader("apikey", apiKey)
                 .defaultHeader("Authorization", "Bearer " + apiKey)
                 .build();
-
-        this.apiKey = apiKey;
-        this.bucket = bucket;
     }
 
     public void upload(String path, byte[] data, String contentType) {
-        String encodedPath = encodePath(path);
 
-        restClient.post()
-                .uri("/object/{bucket}/{path}", bucket, encodedPath)
+        client.post()
+                .uri(objectUri(path))
                 .contentType(MediaType.parseMediaType(contentType))
                 .header("x-upsert", "false")
                 .body(data)
@@ -46,31 +46,41 @@ public class SupabaseStorageService {
     }
 
     public Resource download(String path) {
-        String encodedPath = encodePath(path);
 
-        byte[] data = restClient.get()
-                .uri("/object/{bucket}/{path}", bucket, encodedPath)
+        byte[] data = client.get()
+                .uri(objectUri(path))
                 .retrieve()
                 .body(byte[].class);
 
         if (data == null) {
-            throw new IllegalStateException("Media not found in storage.");
+            throw new IllegalStateException("Media not found.");
         }
 
         return new ByteArrayResource(data);
     }
 
     public void delete(String path) {
-        restClient.delete()
-                .uri("/object/{bucket}/{path}", bucket, encodePath(path))
+
+        client.delete()
+                .uri(baseUrl + "/object/" + encode(bucket))
+                .body(Map.of("prefixes", List.of(path)))
                 .retrieve()
                 .toBodilessEntity();
     }
 
-    private String encodePath(String path) {
-        return java.util.Arrays.stream(path.split("/"))
-                .map(segment -> UriUtils.encodePathSegment(
-                        segment, StandardCharsets.UTF_8))
+    private URI objectUri(String path) {
+        String encodedPath = java.util.Arrays.stream(path.split("/"))
+                .map(this::encode)
                 .collect(java.util.stream.Collectors.joining("/"));
+
+        return URI.create(
+                baseUrl + "/object/" + encode(bucket) + "/" + encodedPath
+        );
+    }
+
+    private String encode(String value) {
+        return UriUtils.encodePathSegment(
+                value, StandardCharsets.UTF_8
+        );
     }
 }
