@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
@@ -25,7 +24,7 @@ function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d0716] text-pink-50 relative selection:bg-pink-400 selection:text-purple-950 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FBF7FF] text-[#443653] relative selection:bg-pink-200 selection:text-purple-950 flex flex-col font-sans">
       <FloatingHearts />
 
       <Navbar
@@ -35,10 +34,13 @@ function LandingPage() {
 
       <main className="flex-grow relative z-10">
         <HeroSection onOpenCreateModal={() => setCreateModalOpen(true)} />
+
+        {/* Help visitors understand the process immediately after the introduction. */}
+        <HowItWorks onOpenCreateModal={() => setCreateModalOpen(true)} />
+
         <ThemeShowcase onSelectThemeAndCreate={handleOpenCreateWithTheme} />
         <InteractiveLiveDemo onOpenCreateModal={() => setCreateModalOpen(true)} />
         <SecurityPillars onOpenPledgeModal={() => setPledgeModalOpen(true)} />
-        <HowItWorks onOpenCreateModal={() => setCreateModalOpen(true)} />
       </main>
 
       <Footer
