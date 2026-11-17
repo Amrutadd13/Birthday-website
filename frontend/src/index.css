@@ -3,12 +3,28 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --page-bg: #fbf7ff;
+    --surface: rgba(255, 255, 255, 0.82);
+    --text-main: #443653;
+    --text-muted: #796b87;
+    --accent-pink: #e9a9c8;
+    --accent-lavender: #c7b4e8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #0d0716;
-    background-image: 
-      radial-gradient(circle at 15% 10%, rgba(244, 114, 182, 0.12) 0%, transparent 40%),
-      radial-gradient(circle at 85% 20%, rgba(192, 132, 252, 0.14) 0%, transparent 45%),
-      radial-gradient(circle at 50% 80%, rgba(216, 180, 254, 0.08) 0%, transparent 50%);
+    min-height: 100vh;
+    color: var(--text-main);
+    background-color: var(--page-bg);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(244, 190, 216, 0.28) 0%, transparent 38%),
+      radial-gradient(circle at 88% 18%, rgba(205, 187, 239, 0.30) 0%, transparent 42%),
+      radial-gradient(circle at 50% 88%, rgba(255, 232, 218, 0.35) 0%, transparent 48%);
     background-attachment: fixed;
   }
 
@@ -17,52 +33,63 @@
   }
 }
 
-/* Dreamy Lavender & Pink Glass Panels */
+/* Light, soft glass panels */
 .glass-dreamy {
-  background: rgba(24, 14, 38, 0.72);
+  background: rgba(255, 255, 255, 0.76);
+  color: #443653;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(216, 180, 254, 0.16);
-  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(190, 165, 220, 0.30);
+  box-shadow: 0 12px 36px -14px rgba(91, 66, 116, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .glass-dreamy-light {
-  background: rgba(244, 114, 182, 0.06);
+  background: rgba(255, 255, 255, 0.58);
+  color: #554466;
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(244, 114, 182, 0.18);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 177, 207, 0.38);
 }
 
 .glow-dreamy {
-  box-shadow: 0 0 45px -8px rgba(244, 114, 182, 0.28), 0 0 25px -4px rgba(192, 132, 252, 0.22);
+  box-shadow: 0 0 45px -8px rgba(226, 160, 196, 0.22),
+    0 0 25px -4px rgba(192, 168, 230, 0.20);
 }
 
 .glow-lavender {
-  box-shadow: 0 0 40px -6px rgba(192, 132, 252, 0.35);
+  box-shadow: 0 0 40px -10px rgba(175, 148, 220, 0.30);
 }
 
-/* Smooth Photo Reveal Animations */
+/* Smooth photo reveal animations */
 .photo-card-hover {
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .photo-card-hover:hover {
   transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 20px 35px -10px rgba(244, 114, 182, 0.3);
+  box-shadow: 0 20px 35px -14px rgba(190, 130, 170, 0.28);
 }
 
-/* Custom scrollbars */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #0d0716;
+  background: #f4eef9;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #3b225c;
+  background: #c6b4d9;
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #f472b6;
+  background: #d99cbd;
 }
+
 /* Cinematic animated backgrounds */
 .cinematic-bg {
   position: fixed;
@@ -85,10 +112,7 @@
     transform: translate3d(0, -5vh, 0) rotate(0deg);
     opacity: 0;
   }
-  15% {
-    opacity: 0.65;
-  }
-  85% {
+  15%, 85% {
     opacity: 0.65;
   }
   100% {
@@ -103,38 +127,38 @@
 
 .cinematic-stars .cinematic-particle,
 .cinematic-magic .cinematic-particle {
-  filter: drop-shadow(0 0 10px rgba(150, 190, 255, 0.9));
+  filter: drop-shadow(0 0 10px rgba(150, 190, 255, 0.75));
 }
 
 .cinematic-hearts .cinematic-particle {
-  filter: drop-shadow(0 0 8px rgba(255, 80, 140, 0.7));
+  filter: drop-shadow(0 0 8px rgba(255, 80, 140, 0.55));
 }
 
 .cinematic-gold .cinematic-particle {
-  color: #ffd36a;
-  filter: drop-shadow(0 0 10px #d6a943);
+  color: #b98928;
+  filter: drop-shadow(0 0 10px rgba(214, 169, 67, 0.55));
 }
 
 .cinematic-confetti .cinematic-particle {
-  filter: drop-shadow(0 0 8px rgba(255, 220, 120, 0.7));
+  filter: drop-shadow(0 0 8px rgba(220, 180, 90, 0.55));
 }
 
 .cinematic-memories .cinematic-particle {
-  filter: drop-shadow(0 0 8px rgba(255, 230, 190, 0.5));
+  filter: drop-shadow(0 0 8px rgba(190, 150, 110, 0.45));
 }
 
 .cinematic-neon .cinematic-particle {
-  color: #55f7ff;
-  filter: drop-shadow(0 0 12px #00eaff);
+  color: #279da5;
+  filter: drop-shadow(0 0 12px rgba(0, 180, 195, 0.55));
 }
 
 .cinematic-energy .cinematic-particle {
-  filter: drop-shadow(0 0 12px rgba(255, 60, 60, 0.8));
+  filter: drop-shadow(0 0 12px rgba(220, 80, 80, 0.55));
 }
 
 .cinematic-stranger .cinematic-particle {
-  color: #ff4545;
-  filter: drop-shadow(0 0 12px #ff1515);
+  color: #d84b5b;
+  filter: drop-shadow(0 0 12px rgba(220, 40, 60, 0.55));
 }
 
 @media (prefers-reduced-motion: reduce) {
