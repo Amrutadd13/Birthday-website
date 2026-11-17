@@ -37,24 +37,24 @@ export default function HeroSection({ onOpenCreateModal }) {
           {/* Left: Main introduction */}
           <div className="lg:col-span-7 text-center lg:text-left space-y-6">
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-950/50 border border-pink-400/25 text-xs font-semibold">
-              <Sparkles className="w-4 h-4 text-pink-400" />
-              <span className="bg-gradient-to-r from-pink-300 to-purple-200 bg-clip-text text-transparent">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 border border-rose-200 text-xs font-semibold shadow-sm">
+              <Sparkles className="w-4 h-4 text-pink-500" />
+              <span className="bg-gradient-to-r from-rose-500 to-violet-600 bg-clip-text text-transparent">
                 Every memory deserves a beautiful story
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-serif font-bold tracking-tight text-white leading-[1.15]">
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-serif font-bold tracking-tight text-[#443653] leading-[1.15]">
               Turn Your Feelings
               <br />
               Into Something
               <br />
-              <span className="bg-gradient-to-r from-rose-300 via-pink-300 to-violet-300 bg-clip-text text-transparent italic">
+              <span className="bg-gradient-to-r from-rose-500 via-pink-500 to-violet-600 bg-clip-text text-transparent italic">
                 Unforgettable.
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-purple-100/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#766783] max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Some moments deserve more than an ordinary message.
               Create a personal experience filled with photographs,
               heartfelt words and special surprises for the people
@@ -72,7 +72,7 @@ export default function HeroSection({ onOpenCreateModal }) {
               ].map((occasion) => (
                 <span
                   key={occasion}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium text-pink-100/90 bg-purple-950/40 border border-purple-400/20"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium text-[#654F75] bg-white/85 border border-rose-200 shadow-sm"
                 >
                   {occasion}
                 </span>
@@ -93,7 +93,7 @@ export default function HeroSection({ onOpenCreateModal }) {
 
               <button
                 onClick={triggerCelebration}
-                className="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-purple-950/40 hover:bg-purple-900/40 text-pink-200 hover:text-white font-semibold transition-all border border-pink-400/25 flex items-center justify-center gap-2 text-sm"
+                className="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white/90 hover:bg-rose-50 text-[#684F78] hover:text-[#443653] font-semibold transition-all border border-pink-400/25 flex items-center justify-center gap-2 text-sm"
               >
                 <Sparkles className="w-4 h-4 text-pink-400" />
                 <span>Celebrate a Moment</span>
@@ -104,23 +104,23 @@ export default function HeroSection({ onOpenCreateModal }) {
             {/* Feature highlights */}
             <div className="grid grid-cols-3 gap-2.5 pt-5 max-w-lg mx-auto lg:mx-0">
 
-              <div className="p-3 rounded-xl bg-purple-950/40 border border-purple-400/15 text-center">
+              <div className="p-3 rounded-xl bg-white/85 border border-violet-100 text-center shadow-sm">
                 <Camera className="w-5 h-5 text-pink-400 mx-auto mb-2" />
-                <span className="text-[11px] text-pink-100 font-medium block">
+                <span className="text-[11px] text-[#654F75] font-medium block">
                   Photo Memories
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-purple-950/40 border border-purple-400/15 text-center">
+              <div className="p-3 rounded-xl bg-white/85 border border-violet-100 text-center shadow-sm">
                 <Lock className="w-5 h-5 text-violet-300 mx-auto mb-2" />
-                <span className="text-[11px] text-pink-100 font-medium block">
+                <span className="text-[11px] text-[#654F75] font-medium block">
                   PIN Video Reveal
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-purple-950/40 border border-purple-400/15 text-center">
+              <div className="p-3 rounded-xl bg-white/85 border border-violet-100 text-center shadow-sm">
                 <Heart className="w-5 h-5 text-rose-400 mx-auto mb-2" />
-                <span className="text-[11px] text-pink-100 font-medium block">
+                <span className="text-[11px] text-[#654F75] font-medium block">
                   Made Personal
                 </span>
               </div>
@@ -134,29 +134,29 @@ export default function HeroSection({ onOpenCreateModal }) {
 
               <div className="absolute -inset-2 bg-gradient-to-r from-pink-500/25 via-purple-500/30 to-rose-400/25 rounded-3xl blur-xl opacity-70 animate-pulse-glow" />
 
-              <div className="relative rounded-3xl border border-pink-400/25 overflow-hidden shadow-2xl bg-[#140a24]/90 backdrop-blur-xl p-5 space-y-5">
+              <div className="relative rounded-3xl border border-rose-100 overflow-hidden shadow-xl shadow-violet-200/40 bg-white/90 backdrop-blur-xl p-5 space-y-5">
 
                 {/* Browser bar */}
-                <div className="flex items-center justify-between border-b border-purple-400/20 pb-3">
+                <div className="flex items-center justify-between border-b border-violet-100 pb-3">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-300" />
                     <span className="w-2.5 h-2.5 rounded-full bg-purple-400" />
-                    <span className="ml-2 text-[11px] font-mono text-purple-300/70">
-                      heartscript · your story
+                    <span className="ml-2 text-[11px] font-mono text-[#8B7899]">
+                      talesora · your story
                     </span>
                   </div>
 
-                  <span className="flex items-center gap-1 text-[10px] font-mono text-pink-300 bg-pink-500/10 px-2 py-1 rounded-full border border-pink-500/25">
+                  <span className="flex items-center gap-1 text-[10px] font-mono text-rose-600 bg-rose-50 px-2 py-1 rounded-full border border-rose-200">
                     <Lock className="w-2.5 h-2.5" />
                     Private
                   </span>
                 </div>
 
                 {/* Preview card */}
-                <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#2a123c] via-[#1c102d] to-[#12051d] border border-pink-500/20 p-5 text-center space-y-4">
+                <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#FFF5FA] via-[#F8F1FF] to-[#F1EAFE] border border-rose-100 p-5 text-center space-y-4">
 
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 text-xs font-medium border border-purple-400/25">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-medium border border-violet-200">
                     <Sparkles className="w-3 h-3 text-pink-300" />
                     A little moment, made special
                   </div>
@@ -183,36 +183,36 @@ export default function HeroSection({ onOpenCreateModal }) {
                   </div>
 
                   <div className="space-y-1">
-                    <h3 className="text-2xl font-serif font-bold text-white">
+                    <h3 className="text-2xl font-serif font-bold text-[#443653]">
                       To Someone Special 💖
                     </h3>
 
-                    <p className="text-sm text-pink-200/90 italic">
+                    <p className="text-sm text-[#856C91] italic">
                       "A thousand memories, one beautiful story."
                     </p>
                   </div>
 
                   {/* Experience features */}
-                  <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] text-purple-200">
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] text-[#725F80]">
 
-                    <span className="px-2.5 py-1 rounded-md bg-purple-950/80 border border-purple-500/30 flex items-center gap-1">
+                    <span className="px-2.5 py-1 rounded-md bg-white/90 border border-violet-100 flex items-center gap-1">
                       <Camera className="w-3 h-3 text-pink-400" />
                       Photos
                     </span>
 
-                    <span className="px-2.5 py-1 rounded-md bg-purple-950/80 border border-purple-500/30 flex items-center gap-1">
+                    <span className="px-2.5 py-1 rounded-md bg-white/90 border border-violet-100 flex items-center gap-1">
                       <Mic className="w-3 h-3 text-pink-400" />
                       Voice
                     </span>
 
-                    <span className="px-2.5 py-1 rounded-md bg-purple-950/80 border border-purple-500/30 flex items-center gap-1">
+                    <span className="px-2.5 py-1 rounded-md bg-white/90 border border-violet-100 flex items-center gap-1">
                       <Play className="w-3 h-3 text-pink-400" />
                       Surprise
                     </span>
 
                   </div>
 
-                  <div className="flex items-center justify-center gap-1 text-[10px] text-pink-300/80">
+                  <div className="flex items-center justify-center gap-1 text-[10px] text-[#8B7899]">
                     <Star className="w-3 h-3" />
                     A personal experience, created with love
                   </div>
@@ -220,15 +220,15 @@ export default function HeroSection({ onOpenCreateModal }) {
                 </div>
 
                 {/* Bottom message */}
-                <div className="flex items-center justify-between text-xs px-1 text-purple-300/80">
+                <div className="flex items-center justify-between text-xs px-1 text-[#766783]">
                   <span className="flex items-center gap-1.5">
-                    <Shield className="w-3.5 h-3.5 text-purple-300" />
+                    <Shield className="w-3.5 h-3.5 text-violet-600" />
                     Your memories, your control
                   </span>
 
                   <a
                     href="#how-it-works"
-                    className="text-pink-400 hover:text-pink-300 font-semibold underline underline-offset-2"
+                    className="text-rose-600 hover:text-rose-700 font-semibold underline underline-offset-2"
                   >
                     Explore →
                   </a>
