@@ -75,7 +75,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
   };
 
   const copyDemoLink = () => {
-    navigator.clipboard?.writeText(`https://wishvault.app/wish/${recipientName.toLowerCase()}-2026?token=safe-e8f9`);
+    navigator.clipboard?.writeText(`https://talesora.app/wish/${recipientName.toLowerCase()}-2026?token=safe-e8f9`);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2200);
   };
@@ -86,14 +86,14 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/25 text-purple-300 text-xs font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-700 text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5 text-pink-400" />
             <span>Interactive Simulator</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white">
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#49364F]">
             Test the Recipient Experience
           </h2>
-          <p className="text-purple-200/80 text-sm sm:text-base">
+          <p className="text-slate-600 text-sm sm:text-base">
             Try locking with a PIN on the left, then enter the PIN on the right to see the magic unwrap!
           </p>
         </div>
@@ -102,17 +102,17 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Panel: Creator Control Studio */}
-          <div className="lg:col-span-5 glass-dreamy rounded-3xl p-6 border border-purple-500/30 space-y-5">
-            <div className="flex items-center justify-between border-b border-purple-500/20 pb-3">
+          <div className="lg:col-span-5 bg-white/90 rounded-3xl p-6 border border-violet-100 shadow-lg shadow-violet-100/60 space-y-5">
+            <div className="flex items-center justify-between border-b border-violet-100 pb-3">
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-xl bg-pink-500/15 text-pink-400">
+                <span className="p-1.5 rounded-xl bg-pink-50 text-pink-600">
                   <RefreshCw className="w-4 h-4" />
                 </span>
-                <h3 className="text-base font-bold text-white">Creator Studio</h3>
+                <h3 className="text-base font-bold text-[#49364F]">Creator Studio</h3>
               </div>
               <button 
                 onClick={resetSimulation}
-                className="text-xs text-purple-300 hover:text-pink-300 transition-colors"
+                className="text-xs text-slate-500 hover:text-pink-600 transition-colors"
               >
                 Reset
               </button>
@@ -122,7 +122,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-300/80 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
                     Their Name
                   </label>
                   <input
@@ -130,11 +130,11 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                     value={recipientName}
                     onChange={(e) => setRecipientName(e.target.value)}
                     placeholder="Recipient Name"
-                    className="w-full px-3 py-2 rounded-xl bg-[#140b22] border border-purple-500/30 text-white text-xs focus:border-pink-400 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-violet-200 text-slate-800 text-xs focus:border-pink-400 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-300/80 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
                     Milestone / Age
                   </label>
                   <input
@@ -142,14 +142,14 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                     value={milestone}
                     onChange={(e) => setMilestone(e.target.value)}
                     placeholder="e.g. 24th"
-                    className="w-full px-3 py-2 rounded-xl bg-[#140b22] border border-purple-500/30 text-white text-xs focus:border-pink-400 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-violet-200 text-slate-800 text-xs focus:border-pink-400 focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Theme Picker (Shows top popular choices across both categories) */}
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-300/80 mb-1.5">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                   Choose Aesthetic or Fandom
                 </label>
                 <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
@@ -162,8 +162,8 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                       }}
                       className={`p-2 rounded-xl text-left border transition-all flex items-center justify-between ${
                         selectedThemeId === theme.id
-                          ? 'border-pink-400 bg-pink-500/15 text-white ring-1 ring-pink-400/40'
-                          : 'border-purple-500/20 bg-[#140b22]/70 text-purple-200/80 hover:border-purple-500/40'
+                          ? 'border-pink-400 bg-pink-50 text-pink-800 ring-1 ring-pink-200'
+                          : 'border-violet-100 bg-violet-50 text-slate-700 hover:border-pink-300 hover:bg-pink-50'
                       }`}
                     >
                       <span className="text-xs font-semibold truncate">{theme.name}</span>
@@ -174,14 +174,14 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
               </div>
 
               {/* Security Controls */}
-              <div className="pt-2 border-t border-purple-500/20 space-y-3">
+              <div className="pt-2 border-t border-violet-100 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-[#49364F] flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5 text-pink-400" />
                       Secret PIN Lock
                     </span>
-                    <p className="text-[11px] text-purple-300/70">Requires PIN to view media</p>
+                    <p className="text-[11px] text-slate-500">Requires PIN to view media</p>
                   </div>
                   <button
                     onClick={() => {
@@ -190,7 +190,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                       setIsLocked(next);
                     }}
                     className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors duration-200 ${
-                      pinProtection ? 'bg-pink-500' : 'bg-purple-900/60'
+                      pinProtection ? 'bg-pink-500' : 'bg-slate-300'
                     }`}
                   >
                     <div
@@ -202,21 +202,21 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                 </div>
 
                 {pinProtection && (
-                  <div className="p-2.5 rounded-xl bg-[#140b22] border border-purple-500/30 flex items-center justify-between">
-                    <span className="text-xs text-purple-200">Test PIN:</span>
+                  <div className="p-2.5 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-between">
+                    <span className="text-xs text-slate-600">Test PIN:</span>
                     <input
                       type="text"
                       maxLength={6}
                       value={customPin}
                       onChange={(e) => setCustomPin(e.target.value)}
-                      className="w-20 text-center font-mono font-bold text-pink-300 py-1 px-2 rounded-lg bg-[#0e0716] border border-purple-500/40 text-xs focus:outline-none"
+                      className="w-20 text-center font-mono font-bold text-pink-700 py-1 px-2 rounded-lg bg-white border border-pink-200 text-xs focus:outline-none"
                     />
                   </div>
                 )}
 
                 {/* Auto Destruct Selector */}
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-xs text-purple-200 flex items-center gap-1">
+                  <span className="text-xs text-slate-700 flex items-center gap-1">
                     <Flame className="w-3.5 h-3.5 text-rose-400" /> Auto-Destruct
                   </span>
                   <div className="flex gap-1.5">
@@ -226,8 +226,8 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                         onClick={() => setExpiryOption(item)}
                         className={`px-2.5 py-1 text-[11px] rounded-lg border font-semibold transition-all ${
                           expiryOption === item
-                            ? 'bg-pink-500/20 border-pink-400 text-pink-200'
-                            : 'border-purple-500/20 bg-[#140b22] text-purple-300/70'
+                            ? 'bg-pink-50 border-pink-300 text-pink-700'
+                            : 'border-purple-500/20 bg-[#140b22] text-slate-500'
                         }`}
                       >
                         {item}
@@ -240,14 +240,14 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
             </div>
 
             {/* Quick Share Link Simulation */}
-            <div className="pt-2 border-t border-purple-500/20">
+            <div className="pt-2 border-t border-violet-100">
               <button
                 onClick={copyDemoLink}
-                className="w-full py-2 px-3 rounded-xl bg-[#140b22] hover:bg-[#1a0f2c] border border-purple-500/30 text-purple-200 text-xs font-medium flex items-center justify-between transition-all"
+                className="w-full py-2 px-3 rounded-xl bg-violet-50 hover:bg-violet-100 border border-violet-200 text-slate-700 text-xs font-medium flex items-center justify-between transition-all"
               >
                 <div className="flex items-center gap-1.5 truncate">
                   <Send className="w-3.5 h-3.5 text-pink-400 shrink-0" />
-                  <span className="font-mono text-[11px] truncate">wishvault.app/wish/{recipientName.toLowerCase()}-...</span>
+                  <span className="font-mono text-[11px] truncate">talesora.app/wish/{recipientName.toLowerCase()}-...</span>
                 </div>
                 <span className="text-pink-300 font-semibold shrink-0">
                   {copiedLink ? 'Copied!' : 'Copy Link'}
@@ -259,26 +259,26 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
 
           {/* Right Panel: Simulated Recipient Mobile Screen */}
           <div className="lg:col-span-7">
-            <div className="relative mx-auto rounded-3xl glass-dreamy border border-purple-500/30 shadow-2xl overflow-hidden bg-[#10071c] min-h-[500px] flex flex-col justify-between">
+            <div className="relative mx-auto rounded-3xl bg-white border border-violet-100 shadow-xl shadow-violet-100/60 overflow-hidden min-h-[500px] flex flex-col justify-between">
               
               {/* Simulated Browser Bar */}
-              <div className="bg-[#170a28] border-b border-purple-500/20 px-4 py-2.5 flex items-center justify-between">
+              <div className="bg-[#170a28] border-b border-violet-100 px-4 py-2.5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-300" />
                     <span className="w-2.5 h-2.5 rounded-full bg-purple-400" />
                   </div>
-                  <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#0e0716] text-purple-300/80 text-[11px] font-mono border border-purple-500/20 ml-1">
+                  <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white text-slate-600 text-[11px] font-mono border border-violet-200 ml-1">
                     <Lock className="w-2.5 h-2.5 text-pink-400" />
-                    <span>wishvault.app/wish/{recipientName.toLowerCase()}-magic</span>
+                    <span>talesora.app/wish/{recipientName.toLowerCase()}-magic</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setIsMuted(!isMuted)}
-                    className="p-1 rounded-lg bg-purple-950/60 text-purple-300 hover:text-white"
+                    className="p-1 rounded-lg bg-violet-100 text-violet-700 hover:text-violet-900"
                     title={isMuted ? 'Unmute' : 'Mute'}
                   >
                     {isMuted ? <VolumeX className="w-3.5 h-3.5 text-rose-400" /> : <Volume2 className="w-3.5 h-3.5 text-pink-400" />}
@@ -402,8 +402,8 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
               </div>
 
               {/* Bottom bar */}
-              <div className="bg-[#170a28] border-t border-purple-500/20 px-5 py-3 flex items-center justify-between text-xs">
-                <span className="text-purple-300/80">Ready to surprise someone special?</span>
+              <div className="bg-[#170a28] border-t border-violet-100 px-5 py-3 flex items-center justify-between text-xs">
+                <span className="text-slate-600">Ready to surprise someone special?</span>
                 <button
                   onClick={onOpenCreateModal}
                   className="px-3.5 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/20"
