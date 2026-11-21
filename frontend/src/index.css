@@ -167,3 +167,118 @@
     opacity: 0.25;
   }
 }
+
+
+/* -------------------------------------------------------
+   Talesora landing-page appearance modes
+   Scoped to the landing page so recipient stories retain
+   their own selected cinematic theme.
+-------------------------------------------------------- */
+
+.talesora-landing {
+  color: var(--text-main);
+  background-color: var(--page-bg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.talesora-landing[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #fbf7ff;
+  --surface: rgba(255, 255, 255, 0.86);
+  --text-main: #443653;
+  --text-muted: #796b87;
+  --border-soft: rgba(190, 165, 220, 0.34);
+  --shadow-soft: 0 12px 36px -14px rgba(91, 66, 116, 0.16);
+}
+
+.talesora-landing[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #171321;
+  --surface: rgba(38, 29, 51, 0.88);
+  --text-main: #f4ecff;
+  --text-muted: #c2b4d4;
+  --border-soft: rgba(190, 160, 225, 0.20);
+  --shadow-soft: 0 12px 36px -14px rgba(0, 0, 0, 0.42);
+  background-color: var(--page-bg);
+  color: var(--text-main);
+}
+
+.talesora-landing[data-theme="dark"] .glass-dreamy,
+.talesora-landing[data-theme="dark"] .glass-dreamy-light {
+  background: rgba(39, 30, 52, 0.84);
+  color: #f4ecff;
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Common light surfaces used by landing-page cards and panels. */
+.talesora-landing[data-theme="dark"] [class*="bg-white"],
+.talesora-landing[data-theme="dark"] [class*="bg-[#fff"],
+.talesora-landing[data-theme="dark"] [class*="bg-[#FBF7FF"] {
+  background-color: rgba(39, 30, 52, 0.92);
+}
+
+/* Keep coloured CTA gradients intact; adjust neutral text only. */
+.talesora-landing[data-theme="dark"] [class*="text-[#443653]"],
+.talesora-landing[data-theme="dark"] [class*="text-[#554466]"],
+.talesora-landing[data-theme="dark"] [class*="text-[#59466D]"],
+.talesora-landing[data-theme="dark"] [class*="text-[#5C4A6C]"],
+.talesora-landing[data-theme="dark"] [class*="text-gray-"],
+.talesora-landing[data-theme="dark"] [class*="text-slate-"] {
+  color: #f0e8fa;
+}
+
+/* Make muted copy readable on dark surfaces. */
+.talesora-landing[data-theme="dark"] [class*="text-[#796b87]"],
+.talesora-landing[data-theme="dark"] [class*="text-[#82718F]"],
+.talesora-landing[data-theme="dark"] [class*="text-gray-500"],
+.talesora-landing[data-theme="dark"] [class*="text-gray-600"],
+.talesora-landing[data-theme="dark"] [class*="text-slate-500"],
+.talesora-landing[data-theme="dark"] [class*="text-slate-600"] {
+  color: #c8bad9;
+}
+
+/* Neutral borders and separators. */
+.talesora-landing[data-theme="dark"] [class*="border-gray-"],
+.talesora-landing[data-theme="dark"] [class*="border-slate-"],
+.talesora-landing[data-theme="dark"] [class*="border-[#"] {
+  border-color: rgba(190, 160, 225, 0.22);
+}
+
+/* Inputs and form controls in landing-page sections/modals. */
+.talesora-landing[data-theme="dark"] input,
+.talesora-landing[data-theme="dark"] textarea,
+.talesora-landing[data-theme="dark"] select {
+  color: #f4ecff;
+  background-color: #251c32;
+  border-color: rgba(190, 160, 225, 0.30);
+}
+
+.talesora-landing[data-theme="dark"] input::placeholder,
+.talesora-landing[data-theme="dark"] textarea::placeholder {
+  color: #a99ab9;
+}
+
+.talesora-landing[data-theme="dark"] option {
+  color: #f4ecff;
+  background: #251c32;
+}
+
+/* Landing-page scrollbar follows the selected appearance. */
+.talesora-landing[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #211a2b;
+}
+
+.talesora-landing[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #655477;
+}
+
+.talesora-landing[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #9a79b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talesora-landing {
+    transition: none;
+  }
+}
