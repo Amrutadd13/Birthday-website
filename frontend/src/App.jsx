@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import FloatingHearts from './components/FloatingHearts';
@@ -18,18 +18,48 @@ function LandingPage() {
   const [pledgeModalOpen, setPledgeModalOpen] = useState(false);
   const [selectedThemeForCreation, setSelectedThemeForCreation] = useState('sakura');
 
+  // Remember the visitor's preferred appearance across page refreshes.
+  const [themeMode, setThemeMode] = useState(() => {
+    try {
+      return localStorage.getItem('talesora-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('talesora-theme', themeMode);
+    } catch {
+      // The site still works if browser storage is unavailable.
+    }
+  }, [themeMode]);
+
+  const toggleTheme = () => {
+    setThemeMode((currentMode) => currentMode === 'light' ? 'dark' : 'light');
+  };
+
   const handleOpenCreateWithTheme = (themeId) => {
     setSelectedThemeForCreation(themeId);
     setCreateModalOpen(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF7FF] text-[#443653] relative selection:bg-pink-200 selection:text-purple-950 flex flex-col font-sans">
+    <div
+      className={`talesora-landing min-h-screen relative selection:bg-pink-200 selection:text-purple-950 flex flex-col font-sans ${
+        themeMode === 'dark'
+          ? 'talesora-dark bg-[#171321] text-[#F4ECFF]'
+          : 'talesora-light bg-[#FBF7FF] text-[#443653]'
+      }`}
+      data-theme={themeMode}
+    >
       <FloatingHearts />
 
       <Navbar
         onOpenCreateModal={() => setCreateModalOpen(true)}
         onOpenPledgeModal={() => setPledgeModalOpen(true)}
+        themeMode={themeMode}
+        onToggleTheme={toggleTheme}
       />
 
       <main className="flex-grow relative z-10">
@@ -67,6 +97,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        {/* Keep recipient pages theme-specific; the landing-page toggle does not override them. */}
         <Route path="/wish/:token" element={<WishRevealPage />} />
       </Routes>
     </BrowserRouter>
