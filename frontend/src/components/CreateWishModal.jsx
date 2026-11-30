@@ -1263,7 +1263,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               disabled={isCreating || (hasVideo && !/^\d{4}$/.test(pinCode))}
 
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-[#443653] font-bold text-xs flex items-center gap-1 shadow-md shadow-pink-500/25 disabled:opacity-50"
+              className="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-xs flex items-center gap-1 shadow-md shadow-pink-500/25 disabled:opacity-50"
 
             >
 
@@ -1283,7 +1283,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               onClick={onClose}
 
-              className="w-full py-2 rounded-lg bg-purple-950/60 hover:bg-purple-900/60 text-[#51415F] text-xs"
+              className="w-full py-2 rounded-lg bg-purple-950/60 hover:bg-purple-900/60 text-white text-xs"
 
             >
 
