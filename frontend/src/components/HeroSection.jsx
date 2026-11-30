@@ -54,7 +54,7 @@ export default function HeroSection({ onOpenCreateModal }) {
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#766783] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#5C4A6C] max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Some moments deserve more than an ordinary message.
               Create a personal experience filled with photographs,
               heartfelt words and special surprises for the people
@@ -72,7 +72,7 @@ export default function HeroSection({ onOpenCreateModal }) {
               ].map((occasion) => (
                 <span
                   key={occasion}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium text-[#654F75] bg-white/85 border border-rose-200 shadow-sm"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium text-[#5C4A6C] bg-white/85 border border-rose-200 shadow-sm"
                 >
                   {occasion}
                 </span>
@@ -106,21 +106,21 @@ export default function HeroSection({ onOpenCreateModal }) {
 
               <div className="p-3 rounded-xl bg-white/85 border border-violet-100 text-center shadow-sm">
                 <Camera className="w-5 h-5 text-pink-400 mx-auto mb-2" />
-                <span className="text-[11px] text-[#654F75] font-medium block">
+                <span className="text-[11px] text-[#5C4A6C] font-medium block">
                   Photo Memories
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-white/85 border border-violet-100 text-center shadow-sm">
                 <Lock className="w-5 h-5 text-violet-300 mx-auto mb-2" />
-                <span className="text-[11px] text-[#654F75] font-medium block">
+                <span className="text-[11px] text-[#5C4A6C] font-medium block">
                   PIN Video Reveal
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-white/85 border border-violet-100 text-center shadow-sm">
                 <Heart className="w-5 h-5 text-rose-400 mx-auto mb-2" />
-                <span className="text-[11px] text-[#654F75] font-medium block">
+                <span className="text-[11px] text-[#5C4A6C] font-medium block">
                   Made Personal
                 </span>
               </div>
@@ -142,7 +142,7 @@ export default function HeroSection({ onOpenCreateModal }) {
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-300" />
                     <span className="w-2.5 h-2.5 rounded-full bg-purple-400" />
-                    <span className="ml-2 text-[11px] font-mono text-[#8B7899]">
+                    <span className="ml-2 text-[11px] font-mono text-[#5C4A6C]">
                       talesora · your story
                     </span>
                   </div>
@@ -187,13 +187,13 @@ export default function HeroSection({ onOpenCreateModal }) {
                       To Someone Special 💖
                     </h3>
 
-                    <p className="text-sm text-[#856C91] italic">
+                    <p className="text-sm text-[#5C4A6C] italic">
                       "A thousand memories, one beautiful story."
                     </p>
                   </div>
 
                   {/* Experience features */}
-                  <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] text-[#725F80]">
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] text-[#5C4A6C]">
 
                     <span className="px-2.5 py-1 rounded-md bg-white/90 border border-violet-100 flex items-center gap-1">
                       <Camera className="w-3 h-3 text-pink-400" />
@@ -212,7 +212,7 @@ export default function HeroSection({ onOpenCreateModal }) {
 
                   </div>
 
-                  <div className="flex items-center justify-center gap-1 text-[10px] text-[#8B7899]">
+                  <div className="flex items-center justify-center gap-1 text-[10px] text-[#5C4A6C]">
                     <Star className="w-3 h-3" />
                     A personal experience, created with love
                   </div>
@@ -220,7 +220,7 @@ export default function HeroSection({ onOpenCreateModal }) {
                 </div>
 
                 {/* Bottom message */}
-                <div className="flex items-center justify-between text-xs px-1 text-[#766783]">
+                <div className="flex items-center justify-between text-xs px-1 text-[#5C4A6C]">
                   <span className="flex items-center gap-1.5">
                     <Shield className="w-3.5 h-3.5 text-violet-600" />
                     Your memories, your control
