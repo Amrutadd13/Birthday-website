@@ -1,3 +1,4 @@
+```jsx
 import React, { useState } from 'react';
 import {
   Shield,
@@ -47,7 +48,6 @@ export default function Navbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
 
-          {/* Talesora Branding */}
           <a href="/" className="flex items-center gap-3" aria-label="Talesora home">
             <div className="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-tr from-rose-400 via-pink-500 to-violet-500 p-[2px] shadow-lg shadow-pink-500/20">
               <div className={`w-full h-full rounded-2xl flex items-center justify-center ${
@@ -76,18 +76,17 @@ export default function Navbar({
                 </span>
               </div>
               <p className={`text-[11px] font-medium tracking-wide ${
-                isDark ? 'text-violet-200/70' : 'text-[#82718F]'
+                isDark ? 'text-violet-100' : 'text-[#665675]'
               }`}>
                 Stories for every special moment
               </p>
             </div>
           </a>
 
-          {/* Desktop Navigation */}
           <div className={`hidden md:flex items-center gap-7 text-sm font-medium ${
-            isDark ? 'text-violet-100/85' : 'text-[#5C4A6C]'
+            isDark ? 'text-violet-100/90' : 'text-[#5C4A6C]'
           }`}>
-            <a href="#themes" className={`hover:text-pink-500 transition-colors flex items-center gap-1.5 ${isDark ? '' : ''}`}>
+            <a href="#themes" className="hover:text-pink-500 transition-colors flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-pink-500" />
               Themes & Fandoms
             </a>
@@ -98,12 +97,11 @@ export default function Navbar({
               <Shield className="w-4 h-4 text-violet-500" />
               Privacy
             </a>
-            <a href="#how-it-works" className="hover:text-pink-500 transition-colors">
+            <a href="#how-it-works" className="hover:text-violet-500 transition-colors">
               How It Works
             </a>
           </div>
 
-          {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-3">
             {themeButton}
             <button
@@ -128,7 +126,6 @@ export default function Navbar({
             </button>
           </div>
 
-          {/* Mobile Controls */}
           <div className="flex lg:hidden items-center gap-2">
             <div className="hidden sm:block">{themeButton}</div>
             <button
@@ -148,7 +145,6 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Mobile Navigation */}
       {mobileMenuOpen && (
         <div className={`lg:hidden border-b px-5 pt-3 pb-6 space-y-3 backdrop-blur-xl ${
           isDark
@@ -206,3 +202,4 @@ export default function Navbar({
     </nav>
   );
 }
+```
