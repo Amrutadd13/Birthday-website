@@ -295,3 +295,62 @@
     transition: none;
   }
 }
+
+
+/* -------------------------------------------------------
+   Talesora landing-page text-visibility fixes (colours only)
+   Placed after the rules above so it refines them.
+-------------------------------------------------------- */
+
+/* Dark mode: light panels the earlier rules missed. Text on them was being
+   lightened while the panel stayed pale, which made the words disappear. */
+.talesora-landing[data-theme="dark"] [class~="bg-[#FBF8FE]"],
+.talesora-landing[data-theme="dark"] [class~="bg-[#FCF9FE]"],
+.talesora-landing[data-theme="dark"] [class~="bg-[#F7F0FB]"],
+.talesora-landing[data-theme="dark"] [class~="bg-violet-50"] {
+  background-color: rgba(39, 30, 52, 0.92);
+}
+
+.talesora-landing[data-theme="dark"] [class~="bg-pink-50"],
+.talesora-landing[data-theme="dark"] [class~="bg-pink-100"],
+.talesora-landing[data-theme="dark"] [class~="bg-[#FFF1F7]"] {
+  background-color: rgba(236, 72, 153, 0.16);
+}
+
+.talesora-landing[data-theme="dark"] [class*="from-[#FFF5FA]"] {
+  background-image: linear-gradient(to right, rgba(52, 36, 70, 0.96), rgba(39, 30, 52, 0.96));
+}
+
+.talesora-landing[data-theme="dark"] [class*="hover:bg-[#F2EAF7]"]:hover,
+.talesora-landing[data-theme="dark"] [class~="hover:bg-violet-100"]:hover,
+.talesora-landing[data-theme="dark"] [class~="hover:bg-pink-50"]:hover {
+  background-color: rgba(190, 160, 225, 0.18);
+}
+
+/* Dark mode: text colours that had no dark override (dark text on a dark card). */
+.talesora-landing[data-theme="dark"] [class~="text-[#51415F]"],
+.talesora-landing[data-theme="dark"] [class~="text-[#665675]"],
+.talesora-landing[data-theme="dark"] [class~="text-[#806D8E]"],
+.talesora-landing[data-theme="dark"] [class~="text-[#725F80]"] {
+  color: #d9cce8;
+}
+
+.talesora-landing[data-theme="dark"] [class~="text-[#80518F]"],
+.talesora-landing[data-theme="dark"] [class~="text-purple-700"] {
+  color: #d8b4fe;
+}
+
+.talesora-landing[data-theme="dark"] [class~="text-[#75445F]"],
+.talesora-landing[data-theme="dark"] [class~="text-pink-700"],
+.talesora-landing[data-theme="dark"] [class~="text-pink-800"] {
+  color: #f9c6dd;
+}
+
+.talesora-landing[data-theme="dark"] [class~="text-rose-600"],
+.talesora-landing[data-theme="dark"] [class~="text-red-700"] {
+  color: #fda4af;
+}
+
+.talesora-landing[data-theme="dark"] [class~="text-emerald-700"] {
+  color: #6ee7b7;
+}
