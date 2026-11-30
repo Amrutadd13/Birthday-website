@@ -36,7 +36,8 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(List.of(
     "http://localhost:3000",
     "http://localhost:5173",
-    "https://heartscript-psi.vercel.app"
+    "https://heartscript-psi.vercel.app",
+    "https://talesora-psi.vercel.app"
 ));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
