@@ -1,3 +1,4 @@
+```css
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,7 +9,7 @@
     --page-bg: #fbf7ff;
     --surface: rgba(255, 255, 255, 0.82);
     --text-main: #443653;
-    --text-muted: #796b87;
+    --text-muted: #665675;
     --accent-pink: #e9a9c8;
     --accent-lavender: #c7b4e8;
   }
@@ -46,7 +47,7 @@
 
 .glass-dreamy-light {
   background: rgba(255, 255, 255, 0.58);
-  color: #554466;
+  color: #443653;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(226, 177, 207, 0.38);
@@ -112,9 +113,11 @@
     transform: translate3d(0, -5vh, 0) rotate(0deg);
     opacity: 0;
   }
+
   15%, 85% {
     opacity: 0.65;
   }
+
   100% {
     transform: translate3d(35px, 110vh, 0) rotate(360deg);
     opacity: 0;
@@ -168,7 +171,6 @@
   }
 }
 
-
 /* -------------------------------------------------------
    Talesora landing-page appearance modes
    Scoped to the landing page so recipient stories retain
@@ -186,9 +188,20 @@
   --page-bg: #fbf7ff;
   --surface: rgba(255, 255, 255, 0.86);
   --text-main: #443653;
-  --text-muted: #796b87;
+  --text-muted: #665675;
   --border-soft: rgba(190, 165, 220, 0.34);
   --shadow-soft: 0 12px 36px -14px rgba(91, 66, 116, 0.16);
+}
+
+/* Stronger text contrast in light mode */
+.talesora-landing[data-theme="light"] [class*="text-[#766783]"],
+.talesora-landing[data-theme="light"] [class*="text-[#796b87]"],
+.talesora-landing[data-theme="light"] [class*="text-[#82718F]"],
+.talesora-landing[data-theme="light"] [class*="text-gray-500"],
+.talesora-landing[data-theme="light"] [class*="text-gray-600"],
+.talesora-landing[data-theme="light"] [class*="text-slate-500"],
+.talesora-landing[data-theme="light"] [class*="text-slate-600"] {
+  color: #665675;
 }
 
 .talesora-landing[data-theme="dark"] {
@@ -196,7 +209,7 @@
   --page-bg: #171321;
   --surface: rgba(38, 29, 51, 0.88);
   --text-main: #f4ecff;
-  --text-muted: #c2b4d4;
+  --text-muted: #d2c5e2;
   --border-soft: rgba(190, 160, 225, 0.20);
   --shadow-soft: 0 12px 36px -14px rgba(0, 0, 0, 0.42);
   background-color: var(--page-bg);
@@ -235,7 +248,7 @@
 .talesora-landing[data-theme="dark"] [class*="text-gray-600"],
 .talesora-landing[data-theme="dark"] [class*="text-slate-500"],
 .talesora-landing[data-theme="dark"] [class*="text-slate-600"] {
-  color: #c8bad9;
+  color: #d2c5e2;
 }
 
 /* Neutral borders and separators. */
@@ -256,7 +269,7 @@
 
 .talesora-landing[data-theme="dark"] input::placeholder,
 .talesora-landing[data-theme="dark"] textarea::placeholder {
-  color: #a99ab9;
+  color: #b9a9cb;
 }
 
 .talesora-landing[data-theme="dark"] option {
@@ -282,101 +295,4 @@
     transition: none;
   }
 }
-
-/* =====================================================
-   TALESORA – FINAL TEXT VISIBILITY & THEME FIX
-   Scoped to landing page. Recipient themes stay untouched.
-===================================================== */
-
-/* LIGHT MODE – stronger text contrast */
-.talesora-landing[data-theme="light"] {
-  --text-main: #443653;
-  --text-muted: #665675;
-}
-
-.talesora-landing[data-theme="light"] [class*="text-[#786987]"],
-.talesora-landing[data-theme="light"] [class*="text-[#8B7A98]"],
-.talesora-landing[data-theme="light"] [class*="text-[#9A8AA6]"],
-.talesora-landing[data-theme="light"] [class*="text-[#A16BAF]"],
-.talesora-landing[data-theme="light"] [class*="text-slate-500"],
-.talesora-landing[data-theme="light"] [class*="text-slate-600"] {
-  color: #665675;
-}
-
-.talesora-landing[data-theme="light"] [class*="text-pink-700"],
-.talesora-landing[data-theme="light"] [class*="text-violet-700"] {
-  color: #843b78;
-}
-
-/* DARK MODE – main text */
-.talesora-landing[data-theme="dark"] {
-  --text-main: #F4ECFF;
-  --text-muted: #D0C3DF;
-  color: #F4ECFF;
-}
-
-.talesora-landing[data-theme="dark"] [class*="text-[#443653]"],
-.talesora-landing[data-theme="dark"] [class*="text-[#49364F]"],
-.talesora-landing[data-theme="dark"] [class*="text-[#554466]"],
-.talesora-landing[data-theme="dark"] [class*="text-[#655574]"],
-.talesora-landing[data-theme="dark"] [class*="text-[#786987]"],
-.talesora-landing[data-theme="dark"] [class*="text-[#8B7A98]"],
-.talesora-landing[data-theme="dark"] [class*="text-[#9A8AA6]"],
-.talesora-landing[data-theme="dark"] [class*="text-[#A16BAF]"],
-.talesora-landing[data-theme="dark"] [class*="text-slate-500"],
-.talesora-landing[data-theme="dark"] [class*="text-slate-600"],
-.talesora-landing[data-theme="dark"] [class*="text-pink-700"],
-.talesora-landing[data-theme="dark"] [class*="text-violet-700"],
-.talesora-landing[data-theme="dark"] [class*="text-purple-700"] {
-  color: #E7DCF5;
-}
-
-/* DARK MODE – pale card and panel backgrounds */
-.talesora-landing[data-theme="dark"] [class*="bg-white"],
-.talesora-landing[data-theme="dark"] [class*="bg-pink-50"],
-.talesora-landing[data-theme="dark"] [class*="bg-pink-100"],
-.talesora-landing[data-theme="dark"] [class*="bg-violet-50"],
-.talesora-landing[data-theme="dark"] [class*="bg-violet-100"],
-.talesora-landing[data-theme="dark"] [class*="bg-[#FBF7FF]"],
-.talesora-landing[data-theme="dark"] [class*="bg-[#FCF9FE]"],
-.talesora-landing[data-theme="dark"] [class*="bg-[#FBF8FE]"],
-.talesora-landing[data-theme="dark"] [class*="bg-[#F7F0FB]"] {
-  background-color: #292137;
-}
-
-/* Dark mode – footer and pale section gradients */
-.talesora-landing[data-theme="dark"] footer,
-.talesora-landing[data-theme="dark"] #safety {
-  background: #20192B;
-  border-color: rgba(190, 160, 225, 0.22);
-}
-
-/* Dark mode – modal surfaces */
-.talesora-landing[data-theme="dark"] [class*="bg-gradient-to-r"][class*="from-[#FFF5FA]"] {
-  background-image: none;
-  background-color: #30243D;
-}
-
-.talesora-landing[data-theme="dark"] input,
-.talesora-landing[data-theme="dark"] textarea,
-.talesora-landing[data-theme="dark"] select {
-  color: #F4ECFF;
-  background-color: #251C32;
-  border-color: #655477;
-}
-
-.talesora-landing[data-theme="dark"] input::placeholder,
-.talesora-landing[data-theme="dark"] textarea::placeholder {
-  color: #B8A9CA;
-}
-
-/* Keep button text readable in both modes */
-.talesora-landing button:disabled {
-  opacity: 0.55;
-}
-
-/* Preserve recipient story themes and animations */
-.talesora-landing .cinematic-bg {
-  pointer-events: none;
-}
-
+```
