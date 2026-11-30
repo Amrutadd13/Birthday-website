@@ -259,7 +259,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
 
           {/* Right Panel: Simulated Recipient Mobile Screen */}
           <div className="lg:col-span-7">
-            <div className="relative mx-auto rounded-3xl bg-white border border-violet-100 shadow-xl shadow-violet-100/60 overflow-hidden min-h-[500px] flex flex-col justify-between">
+            <div className="relative mx-auto rounded-3xl bg-[#130822] border border-violet-100 shadow-xl shadow-violet-100/60 overflow-hidden min-h-[500px] flex flex-col justify-between">
               
               {/* Simulated Browser Bar */}
               <div className="bg-[#170a28] border-b border-violet-100 px-4 py-2.5 flex items-center justify-between">
