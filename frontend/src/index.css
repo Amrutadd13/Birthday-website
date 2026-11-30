@@ -298,36 +298,58 @@
 
 
 /* -------------------------------------------------------
-   Talesora landing-page text-visibility fixes (colours only)
-   Placed after the rules above so it refines them.
+   Talesora text-visibility fixes (colours only)
+   Added after the rules above so it refines them.
+   Dark mode: some panels stayed pale while their text was
+   lightened (and some dark text was never lightened), so words
+   disappeared. These rules darken those panels and lighten
+   the remaining dark text colours.
 -------------------------------------------------------- */
 
-/* Dark mode: light panels the earlier rules missed. Text on them was being
-   lightened while the panel stayed pale, which made the words disappear. */
+/* Pale solid panels -> dark panels */
 .talesora-landing[data-theme="dark"] [class~="bg-[#FBF8FE]"],
 .talesora-landing[data-theme="dark"] [class~="bg-[#FCF9FE]"],
 .talesora-landing[data-theme="dark"] [class~="bg-[#F7F0FB]"],
-.talesora-landing[data-theme="dark"] [class~="bg-violet-50"] {
+.talesora-landing[data-theme="dark"] [class~="bg-violet-50"],
+.talesora-landing[data-theme="dark"] [class~="bg-violet-100"] {
   background-color: rgba(39, 30, 52, 0.92);
 }
 
+/* Pale pink panels and chips -> soft pink tint */
 .talesora-landing[data-theme="dark"] [class~="bg-pink-50"],
 .talesora-landing[data-theme="dark"] [class~="bg-pink-100"],
 .talesora-landing[data-theme="dark"] [class~="bg-[#FFF1F7]"] {
   background-color: rgba(236, 72, 153, 0.16);
 }
 
-.talesora-landing[data-theme="dark"] [class*="from-[#FFF5FA]"] {
+/* Pale gradients (section backgrounds, footer, modal headers, theme-card strip) */
+.talesora-landing[data-theme="dark"] [class~="from-[#FBF7FF]"] {
+  background-image: linear-gradient(to bottom, #171321, #1d1629);
+}
+
+.talesora-landing[data-theme="dark"] [class~="from-[#FFF5FA]"] {
   background-image: linear-gradient(to right, rgba(52, 36, 70, 0.96), rgba(39, 30, 52, 0.96));
 }
 
+.talesora-landing[data-theme="dark"] [class~="from-white"] {
+  background-image: linear-gradient(to right, rgba(39, 30, 52, 0.96), rgba(58, 38, 70, 0.96));
+}
+
+/* Hover backgrounds that were pale */
 .talesora-landing[data-theme="dark"] [class*="hover:bg-[#F2EAF7]"]:hover,
 .talesora-landing[data-theme="dark"] [class~="hover:bg-violet-100"]:hover,
 .talesora-landing[data-theme="dark"] [class~="hover:bg-pink-50"]:hover {
   background-color: rgba(190, 160, 225, 0.18);
 }
 
-/* Dark mode: text colours that had no dark override (dark text on a dark card). */
+/* Pale borders look harsh on dark panels */
+.talesora-landing[data-theme="dark"] [class~="border-violet-100"],
+.talesora-landing[data-theme="dark"] [class~="border-violet-200"],
+.talesora-landing[data-theme="dark"] [class~="border-pink-200"] {
+  border-color: rgba(190, 160, 225, 0.22);
+}
+
+/* Dark text colours that had no dark-mode override */
 .talesora-landing[data-theme="dark"] [class~="text-[#51415F]"],
 .talesora-landing[data-theme="dark"] [class~="text-[#665675]"],
 .talesora-landing[data-theme="dark"] [class~="text-[#806D8E]"],
@@ -338,6 +360,11 @@
 .talesora-landing[data-theme="dark"] [class~="text-[#80518F]"],
 .talesora-landing[data-theme="dark"] [class~="text-purple-700"] {
   color: #d8b4fe;
+}
+
+.talesora-landing[data-theme="dark"] [class~="text-violet-700"],
+.talesora-landing[data-theme="dark"] [class~="text-violet-800"] {
+  color: #c4b5fd;
 }
 
 .talesora-landing[data-theme="dark"] [class~="text-[#75445F]"],
@@ -353,4 +380,22 @@
 
 .talesora-landing[data-theme="dark"] [class~="text-emerald-700"] {
   color: #6ee7b7;
+}
+
+/* Hero section extras */
+.talesora-landing[data-theme="dark"] [class~="bg-rose-50"] {
+  background-color: rgba(244, 63, 94, 0.14);
+}
+
+.talesora-landing[data-theme="dark"] [class~="border-rose-100"],
+.talesora-landing[data-theme="dark"] [class~="border-rose-200"] {
+  border-color: rgba(190, 160, 225, 0.22);
+}
+
+.talesora-landing[data-theme="dark"] [class~="hover:bg-rose-50"]:hover {
+  background-color: rgba(190, 160, 225, 0.18);
+}
+
+.talesora-landing[data-theme="dark"] [class~="text-[#684F78]"] {
+  color: #e6dbf3;
 }
