@@ -24,11 +24,11 @@ export default function SecurityPillars({ onOpenPledgeModal }) {
             <span>Privacy Matters</span>
           </div>
 
-          <h2 className="text-3xl font-serif font-bold text-[#49364F]">
+          <h2 className="text-3xl font-serif font-bold text-[#443653]">
             Your Privacy Comes First. Always.
           </h2>
 
-          <p className="text-slate-600 text-xs sm:text-sm">
+          <p className="text-slate-700 text-xs sm:text-sm">
             Share personal moments with thoughtful privacy controls and a more secure experience.
           </p>
         </div>
@@ -49,17 +49,17 @@ export default function SecurityPillars({ onOpenPledgeModal }) {
                       <IconComponent className="w-5 h-5" />
                     </div>
 
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-100">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-50 text-violet-800 border border-violet-100">
                       {item.badge}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-base font-bold text-[#49364F] mb-1">
+                    <h3 className="text-base font-bold text-[#443653] mb-1">
                       {item.title}
                     </h3>
 
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-slate-700 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -77,7 +77,7 @@ export default function SecurityPillars({ onOpenPledgeModal }) {
         <div className="text-center">
           <button
             onClick={onOpenPledgeModal}
-            className="inline-flex items-center gap-1.5 text-xs text-violet-700 hover:text-pink-600 font-semibold underline underline-offset-4 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-violet-800 hover:text-pink-700 font-semibold underline underline-offset-4 transition-colors"
           >
             <FileCheck className="w-3.5 h-3.5" />
             <span>Read our complete Privacy Pledge →</span>

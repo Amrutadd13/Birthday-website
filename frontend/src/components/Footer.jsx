@@ -13,40 +13,40 @@ export default function Footer({ onOpenPledgeModal, onOpenCreateModal }) {
               <span className="text-xl font-serif font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 bg-clip-text text-transparent">
                 Talesora
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 border border-pink-200">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-pink-100 text-pink-800 border border-pink-200">
                 Made with love ✨
               </span>
             </div>
 
-            <p className="text-xs text-[#786987] max-w-sm">
+            <p className="text-xs text-[#5C4A6C] max-w-sm">
               Turn your feelings into unforgettable stories with photos,
               personal messages and surprise moments.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-[#655574] font-medium">
-            <a href="#themes" className="hover:text-pink-600 transition-colors">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-[#51415F] font-semibold">
+            <a href="#themes" className="hover:text-pink-700 transition-colors">
               Explore Themes
             </a>
 
-            <a href="#demo" className="hover:text-pink-600 transition-colors">
+            <a href="#demo" className="hover:text-pink-700 transition-colors">
               Live Demo
             </a>
 
-            <a href="#safety" className="hover:text-pink-600 transition-colors">
+            <a href="#safety" className="hover:text-pink-700 transition-colors">
               Privacy
             </a>
 
             <button
               onClick={onOpenPledgeModal}
-              className="hover:text-pink-600 transition-colors"
+              className="hover:text-pink-700 transition-colors"
             >
               Safety Pledge
             </button>
 
             <button
               onClick={onOpenCreateModal}
-              className="text-pink-600 hover:text-purple-700 font-bold underline underline-offset-4 transition-colors"
+              className="text-pink-700 hover:text-purple-800 font-bold underline underline-offset-4 transition-colors"
             >
               Create Your Story
             </button>
@@ -54,14 +54,14 @@ export default function Footer({ onOpenPledgeModal, onOpenCreateModal }) {
 
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9A8AA6]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#665675]">
           <p>
             © {new Date().getFullYear()} Talesora. Every moment deserves a story.
           </p>
 
           <p className="flex items-center gap-1">
             Made with
-            <Heart className="w-3.5 h-3.5 text-pink-500 fill-current" />
+            <Heart className="w-3.5 h-3.5 text-pink-600 fill-current" />
             for unforgettable smiles.
           </p>
         </div>

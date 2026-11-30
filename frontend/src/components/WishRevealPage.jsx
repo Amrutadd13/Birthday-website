@@ -24,7 +24,7 @@ const THEMES = {
       background: 'bg-gradient-to-br from-slate-950 via-red-950 to-blue-950',
       card: 'bg-slate-950/80 border-red-400/40',
       accent: 'text-red-300',
-      secondary: 'text-blue-200',
+      secondary: 'text-blue-100',
       button: 'bg-red-600 hover:bg-red-500',
       glow: 'shadow-red-900/40',
       decoration: '🛡️',
@@ -37,7 +37,7 @@ const THEMES = {
       background: 'bg-gradient-to-br from-[#100b20] via-[#35152c] to-[#160e24]',
       card: 'bg-[#24152c]/90 border-yellow-600/50',
       accent: 'text-yellow-300',
-      secondary: 'text-amber-100',
+      secondary: 'text-amber-50',
       button: 'bg-[#8b2635] hover:bg-[#a83242]',
       glow: 'shadow-amber-900/30',
       decoration: '✨',
@@ -50,7 +50,7 @@ const THEMES = {
       background: 'bg-gradient-to-br from-[#2c1029] via-[#572746] to-[#25112c]',
       card: 'bg-pink-950/60 border-pink-300/40',
       accent: 'text-pink-200',
-      secondary: 'text-rose-100',
+      secondary: 'text-rose-50',
       button: 'bg-pink-500 hover:bg-pink-400',
       glow: 'shadow-pink-900/40',
       decoration: '🌸',
@@ -63,7 +63,7 @@ const THEMES = {
       background: 'bg-gradient-to-br from-[#08091d] via-[#25104b] to-[#100d2c]',
       card: 'bg-purple-950/60 border-purple-300/40',
       accent: 'text-violet-200',
-      secondary: 'text-indigo-200',
+      secondary: 'text-indigo-50',
       button: 'bg-violet-600 hover:bg-violet-500',
       glow: 'shadow-violet-900/40',
       decoration: '✦',
@@ -76,7 +76,7 @@ const THEMES = {
       background: 'bg-gradient-to-br from-[#0d1029] via-[#321b3b] to-[#170d28]',
       card: 'bg-purple-950/60 border-rose-300/40',
       accent: 'text-rose-200',
-      secondary: 'text-pink-100',
+      secondary: 'text-pink-50',
       button: 'bg-rose-600 hover:bg-rose-500',
       glow: 'shadow-rose-900/40',
       decoration: '🌹',
@@ -90,7 +90,7 @@ const DEFAULT_THEME = {
    background: 'bg-gradient-to-br from-[#0d0716] via-[#28103c] to-[#11091e]',
    card: 'bg-purple-950/60 border-pink-400/30',
    accent: 'text-pink-300',
-   secondary: 'text-pink-100',
+   secondary: 'text-pink-50',
    button: 'bg-pink-500 hover:bg-pink-400',
    glow: 'shadow-pink-900/30',
    decoration: '💖',
@@ -107,17 +107,17 @@ function getTheme(themeId) {
   else if (id === 'galaxy') selectedTheme = THEMES.galaxy;
   else if (id === 'romantic' || id === 'luxury') {
     selectedTheme = { ...THEMES.romantic, name: id === 'luxury' ? 'Luxury' : 'Romantic',
-      ...(id === 'luxury' ? { accent: 'text-amber-200', secondary: 'text-yellow-100', button: 'bg-amber-600 hover:bg-amber-500', card: 'bg-amber-950/50 border-amber-300/40', message: 'bg-amber-950/50 border-amber-300/40' } : {}) };
+      ...(id === 'luxury' ? { accent: 'text-amber-200', secondary: 'text-yellow-50', button: 'bg-amber-600 hover:bg-amber-500', card: 'bg-amber-950/50 border-amber-300/40', message: 'bg-amber-950/50 border-amber-300/40' } : {}) };
   } else if (id === 'strangerthings') {
-    selectedTheme = { ...THEMES.marvel, name: 'Stranger Things', emoji: '🚲', background: 'bg-gradient-to-br from-[#100609] via-[#3b090f] to-[#120711]', card: 'bg-red-950/70 border-red-400/40', accent: 'text-red-300', secondary: 'text-rose-100', button: 'bg-red-700 hover:bg-red-600', message: 'bg-red-950/60 border-red-400/40' };
+    selectedTheme = { ...THEMES.marvel, name: 'Stranger Things', emoji: '🚲', background: 'bg-gradient-to-br from-[#100609] via-[#3b090f] to-[#120711]', card: 'bg-red-950/70 border-red-400/40', accent: 'text-red-300', secondary: 'text-rose-50', button: 'bg-red-700 hover:bg-red-600', message: 'bg-red-950/60 border-red-400/40' };
   } else {
     const extraThemes = {
-      disney: { name: 'Disney', emoji: '✨', background: 'bg-gradient-to-br from-[#100b2b] via-[#33205e] to-[#160d35]', card: 'bg-indigo-950/70 border-violet-300/40', accent: 'text-violet-200', secondary: 'text-indigo-100', button: 'bg-violet-600 hover:bg-violet-500', message: 'bg-indigo-950/60 border-violet-300/40' },
+      disney: { name: 'Disney', emoji: '✨', background: 'bg-gradient-to-br from-[#100b2b] via-[#33205e] to-[#160d35]', card: 'bg-indigo-950/70 border-violet-300/40', accent: 'text-violet-200', secondary: 'text-indigo-50', button: 'bg-violet-600 hover:bg-violet-500', message: 'bg-indigo-950/60 border-violet-300/40' },
       anime: { name: 'Anime', emoji: '⚡', background: 'bg-gradient-to-br from-[#090e25] via-[#172e59] to-[#170d35]', card: 'bg-blue-950/70 border-cyan-300/40', accent: 'text-cyan-200', secondary: 'text-blue-100', button: 'bg-cyan-600 hover:bg-cyan-500', message: 'bg-blue-950/60 border-cyan-300/40' },
-      scrapbook: { name: 'Scrapbook', emoji: '📷', background: 'bg-gradient-to-br from-[#24170f] via-[#4a3026] to-[#21151b]', card: 'bg-amber-950/65 border-orange-200/40', accent: 'text-orange-200', secondary: 'text-amber-100', button: 'bg-orange-600 hover:bg-orange-500', message: 'bg-amber-950/60 border-orange-200/40' },
-      festive: { name: 'Festive', emoji: '🎉', background: 'bg-gradient-to-br from-[#210d24] via-[#57172f] to-[#17103a]', card: 'bg-fuchsia-950/65 border-yellow-300/40', accent: 'text-yellow-200', secondary: 'text-pink-100', button: 'bg-fuchsia-600 hover:bg-fuchsia-500', message: 'bg-fuchsia-950/60 border-yellow-300/40' },
-      neon: { name: 'Neon', emoji: '⚡', background: 'bg-gradient-to-br from-[#030b18] via-[#082b3b] to-[#160b30]', card: 'bg-slate-950/75 border-cyan-300/40', accent: 'text-cyan-200', secondary: 'text-sky-100', button: 'bg-cyan-600 hover:bg-cyan-500', message: 'bg-slate-950/70 border-cyan-300/40' },
-      starwars: { name: 'Star Wars', emoji: '🌌', background: 'bg-gradient-to-br from-[#030611] via-[#101b38] to-[#080b19]', card: 'bg-slate-950/75 border-blue-300/40', accent: 'text-blue-200', secondary: 'text-slate-100', button: 'bg-blue-600 hover:bg-blue-500', message: 'bg-slate-950/70 border-blue-300/40' }
+      scrapbook: { name: 'Scrapbook', emoji: '📷', background: 'bg-gradient-to-br from-[#24170f] via-[#4a3026] to-[#21151b]', card: 'bg-amber-950/65 border-orange-200/40', accent: 'text-orange-200', secondary: 'text-amber-50', button: 'bg-orange-600 hover:bg-orange-500', message: 'bg-amber-950/60 border-orange-200/40' },
+      festive: { name: 'Festive', emoji: '🎉', background: 'bg-gradient-to-br from-[#210d24] via-[#57172f] to-[#17103a]', card: 'bg-fuchsia-950/65 border-yellow-300/40', accent: 'text-yellow-200', secondary: 'text-pink-50', button: 'bg-fuchsia-600 hover:bg-fuchsia-500', message: 'bg-fuchsia-950/60 border-yellow-300/40' },
+      neon: { name: 'Neon', emoji: '⚡', background: 'bg-gradient-to-br from-[#030b18] via-[#082b3b] to-[#160b30]', card: 'bg-slate-950/75 border-cyan-300/40', accent: 'text-cyan-200', secondary: 'text-sky-50', button: 'bg-cyan-600 hover:bg-cyan-500', message: 'bg-slate-950/70 border-cyan-300/40' },
+      starwars: { name: 'Star Wars', emoji: '🌌', background: 'bg-gradient-to-br from-[#030611] via-[#101b38] to-[#080b19]', card: 'bg-slate-950/75 border-blue-300/40', accent: 'text-blue-200', secondary: 'text-slate-50', button: 'bg-blue-600 hover:bg-blue-500', message: 'bg-slate-950/70 border-blue-300/40' }
     };
     if (extraThemes[id]) selectedTheme = { ...DEFAULT_THEME, ...extraThemes[id] };
   }
@@ -301,7 +301,7 @@ const PageShell = ({ children }) => {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 bg-black/20" />
       <div className="relative z-10 flex min-h-screen flex-col items-center px-4 py-8 sm:px-8 sm:py-12">
         <div className="mx-auto w-full max-w-5xl">{children}</div>
-        <footer className="mt-auto pt-12 text-center text-xs text-white/40">Made with love · Talesora {theme.emoji}</footer>
+        <footer className="mt-auto pt-12 text-center text-xs text-white/75">Made with love · Talesora {theme.emoji}</footer>
       </div>
     </main>
   );
@@ -401,7 +401,7 @@ const PrimaryButton = ({ children, onClick, type = 'button', disabled = false })
                   </div>
                   {photoCaptions[photoIndex]?.trim() && (
                      <div className={`mt-5 rounded-2xl border border-white/15 bg-black/25 px-5 py-4 text-left backdrop-blur-sm ${theme.secondary}`}>
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-70">A little note</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-90">A little note</p>
                         <p className="mt-2 whitespace-pre-wrap text-base leading-relaxed">
                            {photoCaptions[photoIndex]}
                         </p>
@@ -589,11 +589,11 @@ const PrimaryButton = ({ children, onClick, type = 'button', disabled = false })
                         onChange={event =>
                            setPin(event.target.value.replace(/\D/g, '').slice(0, 4))
                         }
-                        placeholder="••••"
+                        placeholder="••••" aria-label="Enter your four-digit PIN"
                         className="w-full rounded-2xl border border-white/30 bg-black/30 px-5 py-5 text-center text-4xl tracking-[0.7em] text-white outline-none transition focus:border-white"
                      />
                      {error && (
-                        <p className="mt-4 text-sm text-red-300">{error}</p>
+                        <p className="mt-4 text-sm text-red-200 font-semibold">{error}</p>
                      )}
                      <div className="mt-6">
                         <PrimaryButton

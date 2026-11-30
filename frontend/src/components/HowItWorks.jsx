@@ -16,13 +16,13 @@ export default function HowItWorks({ onOpenCreateModal }) {
 
         {/* Short Header */}
         <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100 border border-pink-200 text-pink-700 text-xs font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100 border border-pink-200 text-pink-800 text-xs font-semibold">
             <span>Takes Under 2 Minutes</span>
           </div>
           <h2 className="text-3xl font-serif font-bold text-[#443653]">
             How It Works
           </h2>
-          <p className="text-[#786987] text-xs sm:text-sm">
+          <p className="text-[#5C4A6C] text-xs sm:text-sm">
             Simple, stress-free, and emotional. No technical skills required.
           </p>
         </div>
@@ -39,10 +39,10 @@ export default function HowItWorks({ onOpenCreateModal }) {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-3xl font-serif font-bold text-[#C7A9D9]">
+                    <span className="text-3xl font-serif font-bold text-[#A77BC0]">
                       {step.step}
                     </span>
-                    <div className="p-2 rounded-xl bg-pink-100 text-pink-600">
+                    <div className="p-2 rounded-xl bg-pink-100 text-pink-700">
                       <IconComponent className="w-5 h-5" />
                     </div>
                   </div>
@@ -51,12 +51,12 @@ export default function HowItWorks({ onOpenCreateModal }) {
                     {step.title}
                   </h3>
 
-                  <p className="text-xs text-[#786987] leading-relaxed">
+                  <p className="text-xs text-[#5C4A6C] leading-relaxed">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="pt-3 mt-4 border-t border-[#F0E7F5] text-[10px] text-[#A16BAF] font-mono">
+                <div className="pt-3 mt-4 border-t border-[#F0E7F5] text-[10px] text-[#80518F] font-mono">
                   Step {idx + 1} of 4
                 </div>
               </div>

@@ -90,7 +90,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
             <Sparkles className="w-3.5 h-3.5 text-pink-400" />
             <span>Interactive Simulator</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#49364F]">
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#443653]">
             Test the Recipient Experience
           </h2>
           <p className="text-slate-600 text-sm sm:text-base">
@@ -108,11 +108,11 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                 <span className="p-1.5 rounded-xl bg-pink-50 text-pink-600">
                   <RefreshCw className="w-4 h-4" />
                 </span>
-                <h3 className="text-base font-bold text-[#49364F]">Creator Studio</h3>
+                <h3 className="text-base font-bold text-[#443653]">Creator Studio</h3>
               </div>
               <button 
                 onClick={resetSimulation}
-                className="text-xs text-slate-500 hover:text-pink-600 transition-colors"
+                className="text-xs text-slate-700 hover:text-pink-700 transition-colors"
               >
                 Reset
               </button>
@@ -122,7 +122,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1">
                     Their Name
                   </label>
                   <input
@@ -134,7 +134,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1">
                     Milestone / Age
                   </label>
                   <input
@@ -149,7 +149,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
 
               {/* Theme Picker (Shows top popular choices across both categories) */}
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                   Choose Aesthetic or Fandom
                 </label>
                 <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
@@ -177,11 +177,11 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
               <div className="pt-2 border-t border-violet-100 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <span className="text-xs font-bold text-[#49364F] flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-[#443653] flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5 text-pink-400" />
                       Secret PIN Lock
                     </span>
-                    <p className="text-[11px] text-slate-500">Requires PIN to view media</p>
+                    <p className="text-[11px] text-slate-700">Requires PIN to view media</p>
                   </div>
                   <button
                     onClick={() => {
@@ -203,7 +203,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
 
                 {pinProtection && (
                   <div className="p-2.5 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-between">
-                    <span className="text-xs text-slate-600">Test PIN:</span>
+                    <span className="text-xs text-slate-700">Test PIN:</span>
                     <input
                       type="text"
                       maxLength={6}
@@ -227,7 +227,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                         className={`px-2.5 py-1 text-[11px] rounded-lg border font-semibold transition-all ${
                           expiryOption === item
                             ? 'bg-pink-50 border-pink-300 text-pink-700'
-                            : 'border-purple-500/20 bg-[#140b22] text-slate-500'
+                            : 'border-violet-200 bg-violet-50 text-slate-700'
                         }`}
                       >
                         {item}
@@ -249,7 +249,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                   <Send className="w-3.5 h-3.5 text-pink-400 shrink-0" />
                   <span className="font-mono text-[11px] truncate">talesora.app/wish/{recipientName.toLowerCase()}-...</span>
                 </div>
-                <span className="text-pink-300 font-semibold shrink-0">
+                <span className="text-pink-700 font-semibold shrink-0">
                   {copiedLink ? 'Copied!' : 'Copy Link'}
                 </span>
               </button>
@@ -302,7 +302,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
                       <h4 className="text-xl font-serif font-bold text-white">
                         A Private Surprise For {recipientName}! 🎁
                       </h4>
-                      <p className="text-xs text-purple-200/70">
+                      <p className="text-xs text-purple-100">
                         Enter the secret passcode to unlock photos and video greetings.
                       </p>
                     </div>
@@ -403,7 +403,7 @@ export default function InteractiveLiveDemo({ onOpenCreateModal }) {
 
               {/* Bottom bar */}
               <div className="bg-[#170a28] border-t border-violet-100 px-5 py-3 flex items-center justify-between text-xs">
-                <span className="text-slate-600">Ready to surprise someone special?</span>
+                <span className="text-violet-100</span>
                 <button
                   onClick={onOpenCreateModal}
                   className="px-3.5 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-xs shadow-md shadow-pink-500/20"

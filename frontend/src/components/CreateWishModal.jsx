@@ -517,7 +517,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               </h3>
 
-              <p className="text-[11px] text-[#8B7A98]">
+              <p className="text-[11px] text-[#665675]">
 
                 Step {step} of 5 — {
 
@@ -543,7 +543,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
             onClick={onClose}
 
-            className="p-1.5 rounded-xl text-[#8B7A98] hover:text-[#443653] hover:bg-[#F2EAF7]"
+            className="p-1.5 rounded-xl text-[#665675] hover:text-[#443653] hover:bg-[#F2EAF7]"
 
           >
 
@@ -569,7 +569,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               <div>
 
-                <label className="block text-xs font-semibold text-[#655574] mb-1">
+                <label className="block text-xs font-semibold text-[#51415F] mb-1">
 
                   Who are you celebrating?
 
@@ -595,7 +595,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               <div>
 
-                <label className="block text-xs font-semibold text-[#655574] mb-1">
+                <label className="block text-xs font-semibold text-[#51415F] mb-1">
 
                   Occasion detail (optional)
 
@@ -621,7 +621,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               <div>
 
-                <label className="block text-xs font-semibold text-[#655574] mb-1">
+                <label className="block text-xs font-semibold text-[#51415F] mb-1">
 
                   Your Personal Message
 
@@ -661,7 +661,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
                     className={`flex-1 py-2 px-2 text-xs font-semibold rounded-lg transition-all ${
                       modalCategory === cat.id
                         ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow'
-                        : 'text-[#8B7A98] hover:text-[#443653]'
+                        : 'text-[#665675] hover:text-[#443653]'
                     }`}
                   >
                     {cat.name}
@@ -724,11 +724,11 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
                       </div>
 
                       <div className="bg-white px-3 py-2 flex justify-between items-center gap-2">
-                        <span className="text-[11px] text-[#655574] truncate">
+                        <span className="text-[11px] text-[#51415F] truncate">
                           {theme.badge}
                         </span>
                         <span className={`text-[11px] font-bold shrink-0 ${
-                          isSelected ? 'text-pink-600' : 'text-[#A16BAF]'
+                          isSelected ? 'text-pink-600' : 'text-[#80518F]'
                         }`}>
                           {isSelected ? 'Selected ✓' : 'Choose'}
                         </span>
@@ -738,7 +738,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
                 })}
               </div>
 
-              <p className="text-[11px] text-[#8B7A98] text-center">
+              <p className="text-[11px] text-[#665675] text-center">
                 Your selected theme will also appear on the recipient's surprise page.
               </p>
             </div>
@@ -774,7 +774,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
                 </p>
 
-                <p className="text-[11px] text-[#8B7A98]">
+                <p className="text-[11px] text-[#665675]">
 
                   JPG, PNG, WEBP, MP4 or MOV · up to 50 MB per file
 
@@ -808,9 +808,9 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
                 <div className="flex items-center gap-2 text-[#443653]">
                   <Mic className="w-5 h-5 text-pink-400" />
                   <span className="text-xs font-semibold">Add an optional voice note</span>
-                  <span className="ml-auto text-[10px] text-[#8B7A98]">Not PIN-protected</span>
+                  <span className="ml-auto text-[10px] text-[#665675]">Not PIN-protected</span>
                 </div>
-                <p className="text-[11px] text-[#8B7A98]">
+                <p className="text-[11px] text-[#665675]">
                   Record a message here or upload an existing voice note. The recipient can listen without a PIN.
                 </p>
                 {!audioFile ? (
@@ -836,17 +836,17 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#655574]">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#51415F]">
                       <span className="truncate">{audioFile.name}</span>
                       <button type="button" onClick={handleRemoveAudio} className="shrink-0 text-rose-600 hover:text-rose-700">Remove</button>
                     </div>
                     <audio controls src={audioPreview} className="w-full h-9" />
-                    <p className="text-[10px] text-[#9A8AA6]">Maximum size: 20 MB</p>
+                    <p className="text-[10px] text-[#665675]">Maximum size: 20 MB</p>
                   </div>
                 )}
               </div>
 
-              <div className="text-xs text-[#655574]">
+              <div className="text-xs text-[#51415F]">
 
                 {photos.length} photo(s) selected · {videos.length} final video selected
 
@@ -900,7 +900,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
                     {item.file.type.startsWith('image/') && (
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#655574] mb-1">
+                        <label className="block text-[11px] font-semibold text-[#51415F] mb-1">
                           Caption for this photo
                         </label>
                         <textarea
@@ -916,23 +916,23 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
                             ));
                           }}
                           placeholder="e.g. Our first trip together..."
-                          className="w-full resize-none rounded-lg bg-[#FBF8FE] border border-[#E8D9F2] px-2.5 py-2 text-xs text-[#443653] placeholder:text-[#8B7A98]/40 focus:outline-none focus:border-pink-400"
+                          className="w-full resize-none rounded-lg bg-[#FBF8FE] border border-[#E8D9F2] px-2.5 py-2 text-xs text-[#443653] placeholder:text-[#665675]/40 focus:outline-none focus:border-pink-400"
                         />
-                        <p className="text-[10px] text-[#A99BB3] text-right">
+                        <p className="text-[10px] text-[#806D8E] text-right">
                           {(item.caption || '').length}/180
                         </p>
                       </div>
                     )}
 
                     {item.file.type.startsWith('video/') && (
-                      <p className="text-[11px] text-[#655574]">Final surprise video</p>
+                      <p className="text-[11px] text-[#51415F]">Final surprise video</p>
                     )}
                   </div>
 
                 ))}
 
                 {selectedFiles.length === 0 && (
-                  <p className="text-[11px] text-[#8B7A98]">
+                  <p className="text-[11px] text-[#665675]">
                     No files selected yet. You can continue without uploading media.
                   </p>
                 )}
@@ -979,13 +979,13 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
                   </div>
 
-                  <p className="text-[11px] text-[#8B7A98]">
+                  <p className="text-[11px] text-[#665675]">
 
                     Your photos and personal message remain visible. The PIN protects only the final video.
 
                   </p>
 
-                  <label className="block text-xs text-[#655574]">
+                  <label className="block text-xs text-[#51415F]">
 
                     Set your 4-digit PIN
 
@@ -1023,7 +1023,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
                   </p>
 
-                  <p className="text-xs text-[#8B7A98] mt-1">
+                  <p className="text-xs text-[#665675] mt-1">
 
                     Your photos and personal message will be ready to view directly.
 
@@ -1047,7 +1047,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
                   </span>
 
-                  <span className="text-[10px] text-[#8B7A98]">Vault expiry</span>
+                  <span className="text-[10px] text-[#665675]">Vault expiry</span>
 
                 </div>
 
@@ -1079,7 +1079,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
                           ? 'border-pink-400 bg-pink-500/15 text-pink-700'
 
-                          : 'border-[#E9DDF3] bg-[#F7F0FB] text-[#8B7A98]'
+                          : 'border-[#E9DDF3] bg-[#F7F0FB] text-[#665675]'
 
                       }`}
 
@@ -1127,7 +1127,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
                 </h4>
 
-                <p className="text-xs text-[#786987] mt-1">
+                <p className="text-xs text-[#5C4A6C] mt-1">
 
                   Themed as <strong className="text-pink-600">{selectedTheme.name}</strong> for {recipientName}.
 
@@ -1139,7 +1139,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               <div className="p-3 rounded-xl bg-[#FCF9FE] border border-[#E8D9F2] space-y-2">
 
-                <div className="text-[11px] font-mono text-[#8B7A98] truncate text-left">
+                <div className="text-[11px] font-mono text-[#665675] truncate text-left">
 
                   {generatedLink}
 
@@ -1165,7 +1165,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               {hasVideo && (
 
-                <div className="text-xs text-[#655574] bg-[#F7F0FB] p-2 rounded-lg border border-[#E9DDF3]">
+                <div className="text-xs text-[#51415F] bg-[#F7F0FB] p-2 rounded-lg border border-[#E9DDF3]">
 
                   Share this PIN separately: <strong className="text-pink-600 font-mono">{pinCode}</strong>
 
@@ -1183,7 +1183,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
                 )}`}
 
-                target="\_blank"
+                target="_blank"
 
                 rel="noreferrer"
 
@@ -1221,7 +1221,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               }}
 
-              className="px-3 py-1.5 rounded-lg border border-[#E8D9F2] hover:bg-purple-900/40 text-[#655574] text-xs flex items-center gap-1"
+              className="px-3 py-1.5 rounded-lg border border-[#E8D9F2] hover:bg-purple-900/40 text-[#51415F] text-xs flex items-center gap-1"
 
             >
 
@@ -1283,7 +1283,7 @@ export default function CreateWishModal({ isOpen, onClose, initialThemeId }) {
 
               onClick={onClose}
 
-              className="w-full py-2 rounded-lg bg-purple-950/60 hover:bg-purple-900/60 text-[#655574] text-xs"
+              className="w-full py-2 rounded-lg bg-purple-950/60 hover:bg-purple-900/60 text-[#51415F] text-xs"
 
             >
 
