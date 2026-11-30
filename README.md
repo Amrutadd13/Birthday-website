@@ -1,4 +1,4 @@
-# ❤️ HeartScript – Private Birthday Memories Platform
+# ❤️ Talesora– Private Birthday Memories Platform
 
 Create beautiful, personalized birthday experiences with curated themes, heartfelt photo memories, and private video reveals protected by a secret PIN.
 ---
